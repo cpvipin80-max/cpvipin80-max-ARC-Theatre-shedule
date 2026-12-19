@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ARC Coronation Shedule" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>ARC Coronation Shedule</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0284c7, #1e293b);
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-box .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-box .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .checkbox-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .checkbox-row input {
+      width: auto;
+    }
+
+    .checkbox-row label {
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #082f49;
+    }
+
+    .btn-print {
+      background: var(--success);
+      color: #052e16;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      width: auto;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-cancel {
+      display: none;
+      width: auto;
+      padding: 12px 14px;
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .print-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    .alert.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.84rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #082f49;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .show-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .show-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .show-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .show-meta {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .action-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .edit-btn {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 0.9rem;
+    }
+
+    .print-header,
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+        display: block;
+      }
+
+      .app-container {
+        max-width: 100%;
+      }
+
+      .no-print,
+      .action-btns,
+      .btn-clear {
+        display: none !important;
+      }
+
+      body.print-compact #scheduleCard {
+        display: none !important;
+      }
+
+      body.print-compact #printSheet {
+        display: block !important;
+      }
+
+      .screen-page {
+        page-break-after: always;
+        break-after: page;
+        padding: 8px 0;
+      }
+
+      .screen-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .screen-page h2 {
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid #000;
+      }
+
+      .compact-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+      }
+
+      .compact-table th,
+      .compact-table td {
+        border: 1px solid #444;
+        padding: 5px 6px;
+        text-align: left;
+        word-wrap: break-word;
+      }
+
+      .compact-table th:nth-child(4),
+      .compact-table td:nth-child(4) {
+        white-space: nowrap;
+        width: 88px;
+      }
+
+      .compact-table th {
+        background: #f1f5f9;
+      }
+
+      .card {
+        background: #ffffff;
+        color: #000000;
+        border: none;
+        padding: 0;
+      }
+
+      .print-header {
+        display: block;
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000000;
+      }
+
+      .print-header h2 {
+        font-size: 1.25rem;
+        margin-bottom: 4px;
+      }
+
+      .print-header p {
+        font-size: 0.9rem;
+        color: #222222;
+      }
+
+      .show-item {
+        background: #ffffff;
+        color: #000000;
+        border: none;
+        border-bottom: 1px solid #cbd5e1;
+        border-radius: 0;
+        padding: 10px 0;
+      }
+
+      .badge {
+        background: #f1f5f9;
+        color: #000000;
+        border: 1px solid #94a3b8;
+      }
+
+      .show-meta {
+        color: #111111;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header no-print">
+      <h1>🎬 ARC Coronation Shedule</h1>
+      <p>തീയതിയും സ്ക്രീനും ഇന്റർവെലും അനുസരിച്ച് ഷോ സമയക്രമം തയ്യാറാക്കാം</p>
+    </div>
+
+    <div class="stats no-print">
+      <div class="stat-box">
+        <div class="label">ആകെ ഷോകൾ</div>
+        <div class="value" id="totalShowsCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">ആകെ സമയം</div>
+        <div class="value" id="totalHoursText">00.00 Hrs</div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Show Form -->
+    <div class="card no-print">
+      <h2 id="formHeading">പുതിയ ഷോ ചേർക്കുക</h2>
+      <form id="showForm">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="movieName">സിനിമയുടെ പേര്</label>
+            <input type="text" id="movieName" placeholder="ഉദാ: ലോക: ചാപ്റ്റർ 1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="showDate">തീയതി (Date)</label>
+            <input type="date" id="showDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="startTime">തുടങ്ങുന്ന സമയം</label>
+            <input type="time" id="startTime" value="10:00" required />
+          </div>
+
+          <div class="form-group">
+            <label for="screenSelect">സ്ക്രീൻ</label>
+            <select id="screenSelect">
+              <option value="Screen 1">Screen 1</option>
+              <option value="Screen 2">Screen 2</option>
+              <option value="Screen 3">Screen 3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="formatSelect">ഫോർമാറ്റ്</label>
+            <select id="formatSelect">
+              <option value="2D">2D</option>
+              <option value="3D">3D</option>
+              <option value="Dolby Atmos">Dolby Atmos</option>
+              <option value="4K Laser">4K Laser</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="durationMins">ദൈർഘ്യം (മിനിറ്റ്)</label>
+            <input type="number" id="durationMins" value="150" min="30" max="360" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bufferMins">ക്ലീനിംഗ് ബഫർ (മിനിറ്റ്)</label>
+            <input type="number" id="bufferMins" value="20" min="0" max="120" required />
+          </div>
+
+          <div class="form-group">
+            <label for="intervalAtMins">ഇന്റർവെൽ തുടങ്ങുന്നത് (മിനിറ്റിനു ശേഷം)</label>
+            <input type="number" id="intervalAtMins" value="75" min="0" max="300" required />
+          </div>
+
+          <div class="form-group">
+            <label for="intervalDurationMins">ഇന്റർവെൽ ദൈർഘ്യം (മിനിറ്റ്)</label>
+            <input type="number" id="intervalDurationMins" value="15" min="0" max="60" required />
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="includeIntervalInEnd" checked />
+            <label for="includeIntervalInEnd">End Time കണക്കാക്കുമ്പോൾ ഇന്റർവെൽ ദൈർഘ്യം കൂട്ടുക</label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitShowBtn">+ ഷോ ചേർക്കുക</button>
+          <button type="button" class="btn-cancel" id="cancelEditBtn">റദ്ദാക്കുക</button>
+        </div>
+        <div id="alertBox" class="alert"></div>
+      </form>
+    </div>
+
+    <!-- Date Filter & Screen-wise Print Bar -->
+    <div class="card no-print">
+      <div class="form-group">
+        <label for="filterDate">തീയതി തിരഞ്ഞെടുക്കുക (Date Filter & Print)</label>
+        <input type="date" id="filterDate" />
+      </div>
+
+      <div class="print-grid">
+        <div class="form-group">
+          <label for="printScreenSelect">പ്രിന്റ് സ്ക്രീൻ</label>
+          <select id="printScreenSelect">
+            <option value="ALL">All Screens</option>
+            <option value="Screen 1">Screen 1</option>
+            <option value="Screen 2">Screen 2</option>
+            <option value="Screen 3">Screen 3</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="printModeSelect">പ്രിന്റ് ഫോർമാറ്റ്</label>
+          <select id="printModeSelect">
+            <option value="full">Full Schedule</option>
+            <option value="screen-compact">Screen-wise (5 Columns)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-print" id="printBtn">🖨️ Print / PDF</button>
+    </div>
+
+    <!-- Screen Filter Tabs -->
+    <div class="tabs no-print" id="screenTabs">
+      <button class="tab active" data-screen="ALL">എല്ലാം</button>
+      <button class="tab" data-screen="Screen 1">Screen 1</button>
+      <button class="tab" data-screen="Screen 2">Screen 2</button>
+      <button class="tab" data-screen="Screen 3">Screen 3</button>
+    </div>
+
+    <!-- Schedule List -->
+    <div class="card" id="scheduleCard">
+      <div class="print-header">
+        <h2>ARC Coronation Shedule</h2>
+        <p id="printMetaText"></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin-bottom:0;">ഷെഡ്യൂൾ ലിസ്റ്റ്</h2>
+        <button class="btn btn-clear" id="clearAllBtn" type="button">എല്ലാം മായ്ക്കുക</button>
+      </div>
+      <div id="showList" class="show-list"></div>
+    </div>
+
+    <!-- Dedicated Screen-wise Compact Print Sheet -->
+    <div id="printSheet"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "arc_coronation_shows_v3";
+    const RESET_FLAG_KEY = "arc_coronation_clean_reset_v3";
+
+    function createId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "show_" + Date.now() + "_" + Math.random().toString(36).slice(2, 9);
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateDisplay(isoDate) {
+      if (!isoDate) return "എല്ലാ തീയതികളും";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
+    const todayISO = getTodayISO();
+
+    // One-time cleanup of old storage & stale service workers/caches
+    (function cleanStaleStateOnce() {
+      try {
+        if (!localStorage.getItem(RESET_FLAG_KEY)) {
+          localStorage.removeItem("theater_mobile_shows_v1");
+          localStorage.removeItem("arc_coronation_shows_v2");
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.setItem(RESET_FLAG_KEY, "1");
+        }
+      } catch {}
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((reg) => reg.unregister());
+        }).catch(() => {});
+      }
+      if ("caches" in window) {
+        caches.keys().then((keys) => {
+          keys.forEach((key) => caches.delete(key));
+        }).catch(() => {});
+      }
+    })();
+
+    const defaultShows = [
+      {
+        id: createId(),
+        movieName: "ലോക: ചാപ്റ്റർ 1",
+        date: todayISO,
+        screen: "Screen 1",
+        format: "4K Laser",
+        startMins: 10 * 60,
+        durationMins: 155,
+        bufferMins: 20,
+        intervalAtMins: 75,
+        intervalDurationMins: 15,
+        includeIntervalInEnd: true
+      },
+      {
+        id: createId(),
+        movieName: "തുടരും",
+        date: todayISO,
+        screen: "Screen 1",
+        format: "Dolby Atmos",
+        startMins: 13 * 60 + 15,
+        durationMins: 165,
+        bufferMins: 20,
+        intervalAtMins: 80,
+        intervalDurationMins: 15,
+        includeIntervalInEnd: true
+      },
+      {
+        id: createId(),
+        movieName: "മാർക്കോ",
+        date: todayISO,
+        screen: "Screen 2",
+        format: "2D",
+        startMins: 11 * 60 + 15,
+        durationMins: 145,
+        bufferMins: 20,
+        intervalAtMins: 70,
+        intervalDurationMins: 15,
+        includeIntervalInEnd: true
+      }
+    ];
+
+    const showDateInput = document.getElementById("showDate");
+    const filterDateInput = document.getElementById("filterDate");
+    const printScreenSelect = document.getElementById("printScreenSelect");
+    const printModeSelect = document.getElementById("printModeSelect");
+    const formHeading = document.getElementById("formHeading");
+    const submitShowBtn = document.getElementById("submitShowBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    showDateInput.value = todayISO;
+    filterDateInput.value = todayISO;
+
+    let shows = loadShows();
+    let activeScreen = "ALL";
+    let editingShowId = null;
+
+    function loadShows() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultShows));
+          return defaultShows.slice();
+        }
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return defaultShows.slice();
+        return parsed.map((item) => ({
+          id: item.id || createId(),
+          movieName: String(item.movieName || "Untitled"),
+          date: item.date || todayISO,
+          screen: item.screen || "Screen 1",
+          format: item.format || "2D",
+          startMins: Number.isFinite(Number(item.startMins)) ? Number(item.startMins) : 600,
+          durationMins: Number.isFinite(Number(item.durationMins)) ? Number(item.durationMins) : 150,
+          bufferMins: Number.isFinite(Number(item.bufferMins)) ? Number(item.bufferMins) : 20,
+          intervalAtMins: Number.isFinite(Number(item.intervalAtMins)) ? Number(item.intervalAtMins) : 75,
+          intervalDurationMins: Number.isFinite(Number(item.intervalDurationMins)) ? Number(item.intervalDurationMins) : 15,
+          includeIntervalInEnd: item.includeIntervalInEnd !== false
+        }));
+      } catch {
+        return defaultShows.slice();
+      }
+    }
+
+    function saveShows() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(shows));
+      } catch {}
+    }
+
+    function timeStrToMins(str) {
+      const [h, m] = String(str).split(":").map(Number);
+      return (Number.isFinite(h) ? h : 0) * 60 + (Number.isFinite(m) ? m : 0);
+    }
+
+    function minsTo12Hr(totalMins) {
+      const normalized = ((Number(totalMins || 0) % 1440) + 1440) % 1440;
+      const h24 = Math.floor(normalized / 60);
+      const mins = normalized % 60;
+      const period = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${String(h12).padStart(2, "0")}:${String(mins).padStart(2, "0")} ${period}`;
+    }
+
+    function formatDuration(mins) {
+      const total = Math.max(0, Number(mins || 0));
+      const h = String(Math.floor(total / 60)).padStart(2, "0");
+      const m = String(total % 60).padStart(2, "0");
+      return `${h}.${m} Hrs`;
+    }
+
+    function computeShowTiming(show) {
+      const startMins = Number(show.startMins || 0);
+      const intervalDuration = Number(show.intervalDurationMins || 0);
+      const intervalStart = startMins + Number(show.intervalAtMins || 0);
+      const intervalEnd = intervalStart + intervalDuration;
+      const totalRun = Number(show.durationMins || 0) + (show.includeIntervalInEnd ? intervalDuration : 0);
+      const movieEnd = startMins + totalRun;
+      const slotFreeAt = movieEnd + Number(show.bufferMins || 0);
+
+      return {
+        startMins,
+        intervalStart,
+        intervalEnd,
+        movieEnd,
+        slotFreeAt,
+        intervalRangeText: intervalDuration > 0
+          ? `${minsTo12Hr(intervalStart)} – ${minsTo12Hr(intervalEnd)}`
+          : "ഇല്ല"
+      };
+    }
+
+    function showAlert(message, type) {
+      const alertBox = document.getElementById("alertBox");
+      alertBox.textContent = message;
+      alertBox.className = `alert ${type}`;
+    }
+
+    function resetFormState() {
+      editingShowId = null;
+      document.getElementById("showForm").reset();
+      showDateInput.value = filterDateInput.value || todayISO;
+      document.getElementById("startTime").value = "10:00";
+      document.getElementById("durationMins").value = 150;
+      document.getElementById("bufferMins").value = 20;
+      document.getElementById("intervalAtMins").value = 75;
+      document.getElementById("intervalDurationMins").value = 15;
+      document.getElementById("includeIntervalInEnd").checked = true;
+      formHeading.textContent = "പുതിയ ഷോ ചേർക്കുക";
+      submitShowBtn.textContent = "+ ഷോ ചേർക്കുക";
+      cancelEditBtn.style.display = "none";
+    }
+
+    function checkOverlap(date, screen, newStart, newTotalEnd, excludeId = null) {
+      const sameDayAndScreenShows = shows.filter(
+        (s) => s.date === date && s.screen === screen && s.id !== excludeId
+      );
+      for (const s of sameDayAndScreenShows) {
+        const timing = computeShowTiming(s);
+        if (newStart < timing.slotFreeAt && newTotalEnd > timing.startMins) {
+          return { conflictWith: s, suggestedStart: timing.slotFreeAt };
+        }
+      }
+      return null;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function getFilteredShows() {
+      const selectedDate = filterDateInput.value;
+      return shows
+        .filter((s) => {
+          const dateMatch = !selectedDate || s.date === selectedDate;
+          const screenMatch = activeScreen === "ALL" || s.screen === activeScreen;
+          return dateMatch && screenMatch;
+        })
+        .sort((a, b) => a.startMins - b.startMins);
+    }
+
+    function syncPrintScreenOptions() {
+      const current = printScreenSelect.value || "ALL";
+      const dynamicScreens = [...new Set(shows.map((s) => s.screen))];
+      const allScreens = [...new Set(["Screen 1", "Screen 2", "Screen 3", ...dynamicScreens])];
+
+      printScreenSelect.innerHTML =
+        `<option value="ALL">All Screens</option>` +
+        allScreens.map((sc) => `<option value="${escapeHtml(sc)}">${escapeHtml(sc)}</option>`).join("");
+
+      if ([...printScreenSelect.options].some((o) => o.value === current)) {
+        printScreenSelect.value = current;
+      }
+    }
+
+    function buildScreenCompactSheet() {
+      const selectedDate = filterDateInput.value;
+      const screenFilter = printScreenSelect.value;
+
+      const list = shows
+        .filter((s) => {
+          const dateMatch = !selectedDate || s.date === selectedDate;
+          const screenMatch = screenFilter === "ALL" || s.screen === screenFilter;
+          return dateMatch && screenMatch;
+        })
+        .sort((a, b) => a.startMins - b.startMins);
+
+      const grouped = list.reduce((acc, s) => {
+        acc[s.screen] = acc[s.screen] || [];
+        acc[s.screen].push(s);
+        return acc;
+      }, {});
+
+      const entries = Object.entries(grouped);
+      const printSheet = document.getElementById("printSheet");
+
+      if (!entries.length) {
+        printSheet.innerHTML = `<div class="screen-page"><h2>${formatDateDisplay(selectedDate)}</h2><p>ഷോകളൊന്നും ഇല്ല.</p></div>`;
+        return;
+      }
+
+      printSheet.innerHTML = entries.map(([screen, items]) => `
+        <section class="screen-page">
+          <h2>${escapeHtml(screen)} — ${formatDateDisplay(selectedDate)}</h2>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Start Time</th>
+                <th>Interval Time</th>
+                <th>Duration</th>
+                <th>End Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map((s) => {
+                const t = computeShowTiming(s);
+                return `
+                  <tr>
+                    <td>${escapeHtml(s.movieName)}</td>
+                    <td>${minsTo12Hr(t.startMins)}</td>
+                    <td>${t.intervalRangeText}</td>
+                    <td>${formatDuration(s.durationMins)}</td>
+                    <td>${minsTo12Hr(t.movieEnd)}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </section>
+      `).join("");
+    }
+
+    function render() {
+      try {
+        syncPrintScreenOptions();
+        const selectedDate = filterDateInput.value;
+        const filtered = getFilteredShows();
+
+        const totalMins = filtered.reduce((acc, s) => acc + Number(s.durationMins || 0), 0);
+        document.getElementById("totalShowsCount").textContent = filtered.length;
+        document.getElementById("totalHoursText").textContent = formatDuration(totalMins);
+
+        const screenLabel = activeScreen === "ALL" ? "എല്ലാ സ്ക്രീനുകളും" : activeScreen;
+        document.getElementById("printMetaText").textContent =
+          `തീയതി: ${formatDateDisplay(selectedDate)}  |  സ്ക്രീൻ: ${screenLabel}`;
+
+        const listEl = document.getElementById("showList");
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">തിരഞ്ഞെടുത്ത തീയതിയിൽ ഷോകളൊന്നും ഇല്ല. പുതിയ ഷോ ചേർക്കുകയോ മറ്റൊരു തീയതി തിരഞ്ഞെടുക്കുകയോ ചെയ്യാം.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((s) => {
+          const t = computeShowTiming(s);
+          return `
+            <div class="show-item">
+              <div>
+                <div class="show-title">${escapeHtml(s.movieName)}</div>
+                <span class="badge">📅 ${formatDateDisplay(s.date)}</span>
+                <span class="badge">${escapeHtml(s.screen)}</span>
+                <span class="badge">${escapeHtml(s.format)}</span>
+                <div class="show-meta">
+                  <strong>സമയം:</strong> ${minsTo12Hr(t.startMins)} – ${minsTo12Hr(t.movieEnd)}<br />
+                  <strong>ഇന്റർവെൽ:</strong> ${t.intervalRangeText} (${formatDuration(s.intervalDurationMins)})<br />
+                  <strong>ദൈർഘ്യം:</strong> ${formatDuration(s.durationMins)} (+${formatDuration(s.bufferMins)} ബഫർ)<br />
+                  <strong>അടുത്ത സ്ലോട്ട്:</strong> ${minsTo12Hr(t.slotFreeAt)} മുതൽ
+                </div>
+              </div>
+              <div class="action-btns">
+                <button class="edit-btn" type="button" onclick="editShow('${s.id}')">എഡിറ്റ്</button>
+                <button class="delete-btn" type="button" onclick="deleteShow('${s.id}')">നീക്കുക</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        document.getElementById("showList").innerHTML =
+          `<div class="empty-state">ലിസ്റ്റ് കാണിക്കുന്നതിൽ പിഴവ്: ${escapeHtml(err.message || err)}</div>`;
+      }
+    }
+
+    window.editShow = function (id) {
+      const target = shows.find((s) => s.id === id);
+      if (!target) return;
+
+      editingShowId = id;
+      document.getElementById("movieName").value = target.movieName;
+      showDateInput.value = target.date;
+      document.getElementById("screenSelect").value = target.screen;
+      document.getElementById("formatSelect").value = target.format;
+
+      const h = String(Math.floor(target.startMins / 60)).padStart(2, "0");
+      const m = String(target.startMins % 60).padStart(2, "0");
+      document.getElementById("startTime").value = `${h}:${m}`;
+
+      document.getElementById("durationMins").value = target.durationMins;
+      document.getElementById("bufferMins").value = target.bufferMins;
+      document.getElementById("intervalAtMins").value = target.intervalAtMins;
+      document.getElementById("intervalDurationMins").value = target.intervalDurationMins;
+      document.getElementById("includeIntervalInEnd").checked = target.includeIntervalInEnd !== false;
+
+      formHeading.textContent = "ഷോ എഡിറ്റ് ചെയ്യുക";
+      submitShowBtn.textContent = "മാറ്റങ്ങൾ സേവ് ചെയ്യുക";
+      cancelEditBtn.style.display = "inline-block";
+      document.getElementById("showForm").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deleteShow = function (id) {
+      if (editingShowId === id) resetFormState();
+      shows = shows.filter((s) => s.id !== id);
+      saveShows();
+      render();
+    };
+
+    cancelEditBtn.addEventListener("click", () => {
+      resetFormState();
+      showAlert("എഡിറ്റിംഗ് റദ്ദാക്കി.", "success");
+    });
+
+    document.getElementById("showForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const movieName = document.getElementById("movieName").value.trim();
+      const date = showDateInput.value;
+      const screen = document.getElementById("screenSelect").value;
+      const format = document.getElementById("formatSelect").value;
+      const startTimeStr = document.getElementById("startTime").value;
+      const durationMins = Number(document.getElementById("durationMins").value);
+      const bufferMins = Number(document.getElementById("bufferMins").value);
+      const intervalAtMins = Number(document.getElementById("intervalAtMins").value);
+      const intervalDurationMins = Number(document.getElementById("intervalDurationMins").value);
+      const includeIntervalInEnd = document.getElementById("includeIntervalInEnd").checked;
+
+      if (!movieName || !date || !startTimeStr || durationMins <= 0) {
+        showAlert("ദയവായി കൃത്യമായ വിവരങ്ങൾ നൽകുക.", "error");
+        return;
+      }
+
+      const startMins = timeStrToMins(startTimeStr);
+      const totalRun = durationMins + (includeIntervalInEnd ? intervalDurationMins : 0);
+      const totalEnd = startMins + totalRun + bufferMins;
+      const overlap = checkOverlap(date, screen, startMins, totalEnd, editingShowId);
+
+      if (overlap) {
+        showAlert(
+          `സമയ ഓവർലാപ്പ്! ${formatDateDisplay(date)}-ൽ ${screen}-ൽ "${overlap.conflictWith.movieName}" ഷോയുമായി സമയം കൂട്ടിമുട്ടുന്നു. ${minsTo12Hr(overlap.suggestedStart)} മുതൽ തുടങ്ങുന്നതാണ് ഉചിതം.`,
+          "error"
+        );
+        return;
+      }
+
+      if (editingShowId) {
+        shows = shows.map((s) =>
+          s.id === editingShowId
+            ? { ...s, movieName, date, screen, format, startMins, durationMins, bufferMins, intervalAtMins, intervalDurationMins, includeIntervalInEnd }
+            : s
+        );
+        saveShows();
+        activeScreen = "ALL";
+        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.screen === "ALL"));
+        filterDateInput.value = date;
+        render();
+        resetFormState();
+        showAlert(`"${movieName}" ഷോയിലെ മാറ്റങ്ങൾ സേവ് ചെയ്തു.`, "success");
+        return;
+      }
+
+      shows.push({
+        id: createId(),
+        movieName,
+        date,
+        screen,
+        format,
+        startMins,
+        durationMins,
+        bufferMins,
+        intervalAtMins,
+        intervalDurationMins,
+        includeIntervalInEnd
+      });
+
+      saveShows();
+      activeScreen = "ALL";
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.screen === "ALL"));
+      filterDateInput.value = date;
+      render();
+      document.getElementById("movieName").value = "";
+      showAlert(`"${movieName}" ഷോ (${formatDateDisplay(date)}) ${screen}-ൽ ചേർത്തു.`, "success");
+    });
+
+    filterDateInput.addEventListener("change", render);
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      render();
+      if (printModeSelect.value === "screen-compact") {
+        buildScreenCompactSheet();
+        document.body.classList.add("print-compact");
+      } else {
+        document.body.classList.remove("print-compact");
+      }
+      window.print();
+    });
+
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("print-compact");
+    });
+
+    document.getElementById("screenTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeScreen = btn.dataset.screen;
+      render();
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      shows = [];
+      resetFormState();
+      saveShows();
+      render();
+      showAlert("എല്ലാ ഷോകളും നീക്കം ചെയ്തു.", "success");
+    });
+
+    render();
+  </script>
+</body>
+</html>
