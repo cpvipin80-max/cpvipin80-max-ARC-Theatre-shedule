@@ -359,9 +359,9 @@
               <option value="ENGLISH">ENG</option>
             </select>
           </div>
-          <div>
-            <label for="movieName">Movie Name (English)</label>
-            <input type="text" id="movieName" placeholder="e.g. Marco / Leo / Dunki" required />
+          <div id="englishFieldWrap">
+            <label for="movieName" id="englishLabel">Movie Name (English — Optional for MAL)</label>
+            <input type="text" id="movieName" placeholder="e.g. Marco / Leo / Dunki" />
           </div>
           <div id="malayalamFieldWrap">
             <label for="movieNameMl">Movie Name (Malayalam)</label>
@@ -568,12 +568,19 @@
       const lang = document.getElementById('movieLang').value;
       const wrap = document.getElementById('malayalamFieldWrap');
       const mlInput = document.getElementById('movieNameMl');
+      const enInput = document.getElementById('movieName');
+      const enLabel = document.getElementById('englishLabel');
+
       if (lang === 'MALAYALAM') {
         wrap.style.display = 'block';
         mlInput.required = true;
+        enInput.required = false;
+        enLabel.textContent = 'Movie Name (English — Optional)';
       } else {
         wrap.style.display = 'none';
         mlInput.required = false;
+        enInput.required = true;
+        enLabel.textContent = 'Movie Name (English)';
       }
     }
 
@@ -657,6 +664,10 @@
 
       if (lang === 'MALAYALAM' && !movieMl) {
         showMessage('formMsg', 'Please enter the Malayalam title for Malayalam movies.', 'error');
+        return;
+      }
+      if (lang !== 'MALAYALAM' && !movieEn) {
+        showMessage('formMsg', 'Please enter the movie title.', 'error');
         return;
       }
 
@@ -878,7 +889,6 @@
       return grouped;
     }
 
-    // 0. PRINT SCHEDULE (Screen-wise: Movie Name & Start Time only)
     function printSchedule() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -924,7 +934,6 @@
       window.print();
     }
 
-    // 1. PRINT FOR OPERATORS (Screen-wise: Name, Format, Start, Interval, End)
     function printOperators() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -980,7 +989,6 @@
       window.print();
     }
 
-    // 2. PRINT FOR CUSTOMERS & STAFF (Movie Name (Runtime only) + Show Timings)
     function printCustomers() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
