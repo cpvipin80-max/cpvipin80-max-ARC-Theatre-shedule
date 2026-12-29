@@ -308,6 +308,7 @@
         </div>
 
         <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="success" onclick="printSchedule()">Print: Schedule (Screen-wise)</button>
           <button type="button" class="success" onclick="printOperators()">Print: Operators (Screen-wise)</button>
           <button type="button" class="success" onclick="printCustomers()">Print: Customers &amp; Staff</button>
         </div>
@@ -710,6 +711,56 @@
       showMessage('toolMsg', `Exported ${list.length} shows to CSV (Excel).`, 'ok');
     }
 
+    // 0. PRINT SCHEDULE (Screen-wise: Movie Name & Start Time only)
+    function printSchedule() {
+      const dateVal = document.getElementById('filterDate').value;
+      const list = getFilteredShows(dateVal, true);
+      if (list.length === 0) {
+        showMessage('toolMsg', 'No shows to print for the selected date.', 'error');
+        return;
+      }
+
+      const grouped = {};
+      list.forEach(s => {
+        if (!grouped[s.screen]) grouped[s.screen] = [];
+        grouped[s.screen].push(s);
+      });
+
+      let html = `
+        <div class="print-header">
+          <h1>Show Schedule — Dolby Atmos</h1>
+          <p>Date: <strong>${formatDMY(dateVal)}</strong></p>
+        </div>
+      `;
+
+      Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
+        html += `<div class="screen-block"><h2>${screen} (Dolby Atmos)</h2>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th>Movie Name</th>
+                <th>Start Time</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        grouped[screen].forEach(s => {
+          const t = calcShowTimes(s);
+          html += `
+            <tr>
+              <td><strong>${getPrintMovieWithLang(s)}</strong></td>
+              <td>${minsTo12H(t.start)}</td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table></div>`;
+      });
+
+      document.getElementById('printArea').innerHTML = html;
+      window.print();
+    }
+
+    // 1. PRINT FOR OPERATORS (Screen-wise: Name, Format, Start, Interval, End)
     function printOperators() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -765,6 +816,7 @@
       window.print();
     }
 
+    // 2. PRINT FOR CUSTOMERS & STAFF (Movie Name (Duration) + Show Timings)
     function printCustomers() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
