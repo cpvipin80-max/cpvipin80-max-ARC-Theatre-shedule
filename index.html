@@ -6,79 +6,122 @@
   <title>Theatre Show Scheduler — Dolby Atmos</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #eef2f6;
       --card: #ffffff;
-      --primary: #1e3a8a;
-      --primary-hover: #1d4ed8;
+      --primary: #0f294a;
+      --primary-hover: #1b3f6e;
       --accent: #0f766e;
-      --danger: #dc2626;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #b91c1c;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --row-alt: #f8fafc;
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Malayalam", Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .container { max-width: 1160px; margin: 0 auto; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Noto Sans Malayalam", Segoe UI, Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
 
     header {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
       color: #fff;
       padding: 16px 20px;
-      border-radius: 10px;
+      border-radius: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.14);
     }
-    header h1 { margin: 0; font-size: 1.35rem; }
-    header .sub { font-size: 0.85rem; opacity: 0.92; }
+    header h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.2px; }
+    header .sub { font-size: 0.85rem; opacity: 0.92; margin-top: 2px; }
     .header-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
       padding: 16px;
       margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
-    .card h2 { margin: 0 0 12px 0; font-size: 1.05rem; color: var(--primary); }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
     }
-    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
     input, select {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 0.9rem;
       background: #fff;
+      color: var(--text);
     }
-    input:focus, select:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
+    input:focus, select:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     button {
       border: none;
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 9px 14px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
       background: var(--primary);
+      transition: background 0.15s ease;
     }
     button:hover { background: var(--primary-hover); }
-    button.secondary { background: #475569; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #1e293b; }
     button.success { background: var(--accent); }
+    button.success:hover { background: #115e59; }
     button.danger { background: var(--danger); }
-    button.outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    button.danger:hover { background: #991b1b; }
+    button.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    button.outline:hover { background: #eff6ff; }
     button.sm { padding: 4px 8px; font-size: 0.78rem; }
 
     .toolbar {
@@ -93,23 +136,27 @@
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-    th { background: #eef2ff; color: var(--primary); font-weight: 700; }
-    tr:nth-child(even) td { background: #f9fafb; }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: var(--row-alt); }
 
     .msg {
       margin-top: 10px;
       padding: 8px 12px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 0.85rem;
       display: none;
     }
-    .msg.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .msg.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .msg.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .msg.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
     .badge {
       display: inline-block;
-      background: #e0e7ff;
-      color: #1e3a8a;
+      background: #dbeafe;
+      color: var(--primary);
       padding: 2px 8px;
       border-radius: 99px;
       font-size: 0.78rem;
@@ -117,17 +164,18 @@
     }
     .lang-badge {
       display: inline-block;
-      background: #ecfeff;
-      color: #155e75;
-      border: 1px solid #a5f3fc;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
       padding: 2px 7px;
       border-radius: 99px;
       font-size: 0.75rem;
       font-weight: 700;
     }
     .atmos-badge {
-      background: #fef3c7;
+      background: var(--amber-soft);
       color: #92400e;
+      border: 1px solid #fcd34d;
       padding: 3px 9px;
       border-radius: 99px;
       font-size: 0.78rem;
@@ -138,45 +186,134 @@
     #printArea { display: none; }
 
     @media print {
-      body { background: #fff; padding: 0; color: #000; }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
       .no-print { display: none !important; }
-      #printArea { display: block !important; width: 100%; }
+      #printArea { display: block !important; width: 100% !important; }
 
       .print-header {
-        text-align: center;
-        border-bottom: 2px solid #000;
-        padding-bottom: 8px;
-        margin-bottom: 14px;
-      }
-      .print-header h1 { margin: 0; font-size: 18pt; text-transform: uppercase; }
-      .print-header p { margin: 4px 0 0; font-size: 11pt; }
-
-      .screen-block { margin-bottom: 18px; page-break-inside: avoid; }
-      .screen-block h2 {
-        font-size: 13pt;
-        margin: 0 0 6px;
-        padding: 4px 8px;
-        background: #eee;
-        border-left: 4px solid #000;
-      }
-
-      .print-table { width: 100%; border-collapse: collapse; font-size: 11pt; }
-      .print-table th, .print-table td {
-        border: 1px solid #000;
-        padding: 7px 10px;
-        text-align: left;
-      }
-      .print-table th { background: #f2f2f2; }
-
-      .cust-card {
-        border: 1px solid #000;
-        border-radius: 6px;
+        border: 2px solid #0f294a;
+        border-radius: 8px;
         padding: 10px 14px;
-        margin-bottom: 10px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #eff6ff !important;
+        break-inside: avoid;
         page-break-inside: avoid;
       }
-      .cust-movie { font-size: 13pt; font-weight: 700; margin-bottom: 4px; }
-      .cust-times { font-size: 11.5pt; line-height: 1.5; }
+      .print-header h1 {
+        margin: 0;
+        font-size: 14.5pt;
+        color: #0f294a;
+        text-transform: uppercase;
+      }
+      .print-header .meta {
+        text-align: right;
+        font-size: 9.8pt;
+        line-height: 1.35;
+      }
+      .atmos-tag {
+        display: inline-block;
+        background: #fef3c7 !important;
+        color: #92400e;
+        border: 1px solid #f59e0b;
+        padding: 1px 7px;
+        border-radius: 99px;
+        font-size: 8.5pt;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      .screen-block {
+        margin-bottom: 14px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .screen-block h2 {
+        font-size: 11pt;
+        margin: 0;
+        padding: 6px 10px;
+        background: #0f294a !important;
+        color: #fff !important;
+        border-radius: 6px 6px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 10pt;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #334155;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: middle;
+        word-wrap: break-word;
+      }
+      .print-table th {
+        background: #e2e8f0 !important;
+        color: #0f172a;
+        font-weight: 700;
+      }
+      .print-table tr:nth-child(even) td {
+        background: #f8fafc !important;
+      }
+
+      .cust-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .cust-card {
+        border: 1px solid #334155;
+        border-left: 5px solid #d97706;
+        border-radius: 6px;
+        padding: 9px 12px;
+        background: #fff !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .cust-movie {
+        font-size: 11.5pt;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #0f294a;
+      }
+      .cust-times {
+        font-size: 10.5pt;
+        color: #1e293b;
+        line-height: 1.45;
+      }
+
+      .print-footer {
+        margin-top: 14px;
+        padding-top: 6px;
+        border-top: 1.5px solid #0f294a;
+        font-size: 8.5pt;
+        color: #475569;
+        display: flex;
+        justify-content: space-between;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -189,7 +326,7 @@
       </div>
       <div class="header-badges">
         <span class="atmos-badge">DOLBY ATMOS</span>
-        <span id="todayBadge" class="badge" style="background:#fff;color:#1e3a8a;"></span>
+        <span id="todayBadge" class="badge" style="background:#fff;color:#0f294a;"></span>
       </div>
     </header>
 
@@ -270,7 +407,7 @@
     </section>
 
     <!-- FILTER, BACKUP & PRINT CONTROLS -->
-    <section class="card">
+    <section class="card" style="border-top-color: var(--accent);">
       <div class="toolbar">
         <div class="toolbar-left">
           <div>
@@ -314,7 +451,7 @@
         </div>
       </div>
 
-      <div class="btn-row" style="margin-top:12px; border-top:1px solid #e5e7eb; padding-top:12px;">
+      <div class="btn-row" style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:12px;">
         <button type="button" class="success" onclick="exportCSV()">Export CSV (Excel)</button>
         <button type="button" class="secondary" onclick="exportJSON()">Export JSON Backup</button>
         <button type="button" class="secondary" onclick="document.getElementById('importFile').click()">Import JSON Backup</button>
@@ -326,8 +463,12 @@
     </section>
 
     <!-- SCHEDULE TABLE -->
-    <section class="card">
-      <h2>Scheduled Shows <span id="viewDateLabel" class="badge"></span> <span class="atmos-badge">Dolby Atmos</span></h2>
+    <section class="card" style="border-top-color: var(--amber);">
+      <h2>
+        Scheduled Shows
+        <span id="viewDateLabel" class="badge"></span>
+        <span class="atmos-badge">Dolby Atmos</span>
+      </h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -336,7 +477,7 @@
               <th>Movie Name (Print Name)</th>
               <th>Language</th>
               <th>Format</th>
-              <th>Duration</th>
+              <th>Runtime</th>
               <th>Start Time</th>
               <th>Interval Time</th>
               <th>End Time</th>
@@ -432,16 +573,19 @@
 
     function calcShowTimes(show) {
       const start = timeToMins(show.startTime);
-      const totalDuration = Number(show.runtimeMins) + Number(show.intervalDur || 0);
-      const end = start + totalDuration;
-      const busyEnd = end + Number(show.bufferMins || 0);
+      const runtime = Number(show.runtimeMins || 0);
+      const intervalDur = Number(show.intervalDur || 0);
+      const bufferMins = Number(show.bufferMins || 0);
+
+      const end = start + runtime + intervalDur;
+      const busyEnd = end + bufferMins;
 
       let intervalStart = null;
       if (show.intervalOffset !== '' && show.intervalOffset !== null && !isNaN(show.intervalOffset)) {
         intervalStart = start + Number(show.intervalOffset);
       }
 
-      return { start, end, busyEnd, intervalStart, totalDuration };
+      return { start, end, busyEnd, intervalStart, runtime, intervalDur };
     }
 
     function saveStorage() {
@@ -640,7 +784,7 @@
             <td><strong>${printTitle}</strong>${s.movie && s.lang === 'MALAYALAM' ? `<div style="font-size:0.75rem;color:#6b7280;">EN: ${s.movie}</div>` : ''}</td>
             <td><span class="lang-badge">${langCode}</span></td>
             <td><span class="badge">${s.format || '2D'}</span></td>
-            <td>${formatDuration(t.totalDuration)}</td>
+            <td>${formatDuration(t.runtime)}</td>
             <td>${minsTo12H(t.start)}</td>
             <td>${intervalText}</td>
             <td>${minsTo12H(t.end)}</td>
@@ -668,36 +812,20 @@
       }
 
       const headers = [
-        'Date',
-        'Screen',
-        'Audio',
-        'Movie Name (Print)',
-        'English Name',
-        'Language',
-        'Format',
-        'Duration',
-        'Start Time',
-        'Interval Time',
-        'End Time',
-        'Buffer (mins)'
+        'Date', 'Screen', 'Audio', 'Movie Name (Print)', 'English Name',
+        'Language', 'Format', 'Runtime', 'Interval (mins)', 'Start Time',
+        'Interval Time', 'End Time', 'Buffer (mins)'
       ];
 
       const rows = list.map(s => {
         const t = calcShowTimes(s);
         const langCode = LANG_SHORT[s.lang || 'MALAYALAM'] || 'MAL';
         return [
-          formatDMY(s.date),
-          s.screen,
-          'Dolby Atmos',
-          getPrintMovieWithLang(s),
-          s.movie || '',
-          langCode,
-          s.format || '2D',
-          formatDuration(t.totalDuration),
-          minsTo12H(t.start),
+          formatDMY(s.date), s.screen, 'Dolby Atmos', getPrintMovieWithLang(s),
+          s.movie || '', langCode, s.format || '2D', formatDuration(t.runtime),
+          t.intervalDur, minsTo12H(t.start),
           t.intervalStart !== null ? minsTo12H(t.intervalStart) : '',
-          minsTo12H(t.end),
-          s.bufferMins ?? 0
+          minsTo12H(t.end), s.bufferMins ?? 0
         ].map(csvEscape).join(',');
       });
 
@@ -711,6 +839,39 @@
       showMessage('toolMsg', `Exported ${list.length} shows to CSV (Excel).`, 'ok');
     }
 
+    function buildPrintHeader(title, dateVal) {
+      return `
+        <div class="print-header">
+          <div>
+            <h1>${title}</h1>
+            <span class="atmos-tag">DOLBY ATMOS</span>
+          </div>
+          <div class="meta">
+            <div><strong>Date:</strong> ${formatDMY(dateVal)}</div>
+            <div><strong>Generated:</strong> ${formatDMY(todayISO())}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildPrintFooter() {
+      return `
+        <div class="print-footer">
+          <span>Theatre Show Scheduler • Dolby Atmos</span>
+          <span>12-Hour Format • DD-MM-YYYY</span>
+        </div>
+      `;
+    }
+
+    function groupByScreen(list) {
+      const grouped = {};
+      list.forEach(s => {
+        if (!grouped[s.screen]) grouped[s.screen] = [];
+        grouped[s.screen].push(s);
+      });
+      return grouped;
+    }
+
     // 0. PRINT SCHEDULE (Screen-wise: Movie Name & Start Time only)
     function printSchedule() {
       const dateVal = document.getElementById('filterDate').value;
@@ -720,29 +881,25 @@
         return;
       }
 
-      const grouped = {};
-      list.forEach(s => {
-        if (!grouped[s.screen]) grouped[s.screen] = [];
-        grouped[s.screen].push(s);
-      });
-
-      let html = `
-        <div class="print-header">
-          <h1>Show Schedule — Dolby Atmos</h1>
-          <p>Date: <strong>${formatDMY(dateVal)}</strong></p>
-        </div>
-      `;
+      const grouped = groupByScreen(list);
+      let html = buildPrintHeader('Show Schedule', dateVal);
 
       Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
-        html += `<div class="screen-block"><h2>${screen} (Dolby Atmos)</h2>
-          <table class="print-table">
-            <thead>
-              <tr>
-                <th>Movie Name</th>
-                <th>Start Time</th>
-              </tr>
-            </thead>
-            <tbody>
+        html += `
+          <div class="screen-block">
+            <h2><span>${screen}</span><span>Dolby Atmos</span></h2>
+            <table class="print-table">
+              <colgroup>
+                <col style="width:70%;">
+                <col style="width:30%;">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Movie Name</th>
+                  <th>Start Time</th>
+                </tr>
+              </thead>
+              <tbody>
         `;
         grouped[screen].forEach(s => {
           const t = calcShowTimes(s);
@@ -756,6 +913,7 @@
         html += `</tbody></table></div>`;
       });
 
+      html += buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
       window.print();
     }
@@ -769,32 +927,31 @@
         return;
       }
 
-      const grouped = {};
-      list.forEach(s => {
-        if (!grouped[s.screen]) grouped[s.screen] = [];
-        grouped[s.screen].push(s);
-      });
-
-      let html = `
-        <div class="print-header">
-          <h1>Operator Show Sheet — Dolby Atmos</h1>
-          <p>Date: <strong>${formatDMY(dateVal)}</strong></p>
-        </div>
-      `;
+      const grouped = groupByScreen(list);
+      let html = buildPrintHeader('Operator Show Sheet', dateVal);
 
       Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
-        html += `<div class="screen-block"><h2>${screen} (Dolby Atmos)</h2>
-          <table class="print-table">
-            <thead>
-              <tr>
-                <th>Movie Name</th>
-                <th>Format</th>
-                <th>Start Time</th>
-                <th>Interval Time</th>
-                <th>End Time</th>
-              </tr>
-            </thead>
-            <tbody>
+        html += `
+          <div class="screen-block">
+            <h2><span>${screen}</span><span>Dolby Atmos</span></h2>
+            <table class="print-table">
+              <colgroup>
+                <col style="width:40%;">
+                <col style="width:12%;">
+                <col style="width:16%;">
+                <col style="width:16%;">
+                <col style="width:16%;">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Movie Name</th>
+                  <th>Format</th>
+                  <th>Start Time</th>
+                  <th>Interval Time</th>
+                  <th>End Time</th>
+                </tr>
+              </thead>
+              <tbody>
         `;
         grouped[screen].forEach(s => {
           const t = calcShowTimes(s);
@@ -812,11 +969,12 @@
         html += `</tbody></table></div>`;
       });
 
+      html += buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
       window.print();
     }
 
-    // 2. PRINT FOR CUSTOMERS & STAFF (Movie Name (Duration) + Show Timings)
+    // 2. PRINT FOR CUSTOMERS & STAFF (Movie Name (Runtime only) + Show Timings)
     function printCustomers() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -829,31 +987,27 @@
       list.forEach(s => {
         const displayLabel = getPrintMovieWithLang(s);
         const fmt = s.format || '2D';
-        const key = `${displayLabel}__${fmt}`;
         const t = calcShowTimes(s);
+        const key = `${displayLabel}__${fmt}__${t.runtime}`;
         if (!movies[key]) {
-          movies[key] = { label: displayLabel, format: fmt, duration: t.totalDuration, times: [] };
+          movies[key] = { label: displayLabel, format: fmt, runtime: t.runtime, times: [] };
         }
         movies[key].times.push(t.start);
       });
 
-      let html = `
-        <div class="print-header">
-          <h1>Show Timings — Dolby Atmos</h1>
-          <p>Date: <strong>${formatDMY(dateVal)}</strong></p>
-        </div>
-      `;
+      let html = buildPrintHeader('Show Timings', dateVal) + '<div class="cust-grid">';
 
       Object.values(movies).forEach(m => {
         const uniqueSortedTimes = [...new Set(m.times)].sort((a, b) => a - b).map(minsTo12H);
         html += `
           <div class="cust-card">
-            <div class="cust-movie">${m.label} (${formatDuration(m.duration)}) — ${m.format} • Dolby Atmos</div>
+            <div class="cust-movie">${m.label} (${formatDuration(m.runtime)}) — ${m.format} • Dolby Atmos</div>
             <div class="cust-times">${uniqueSortedTimes.join(' &nbsp;|&nbsp; ')}</div>
           </div>
         `;
       });
 
+      html += '</div>' + buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
       window.print();
     }
