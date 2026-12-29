@@ -185,7 +185,7 @@
     <header>
       <div>
         <h1>Theatre Show Scheduler</h1>
-        <div class="sub">All Screens Dolby Atmos • Bilingual Print Names • Overlap &amp; Buffer Check</div>
+        <div class="sub">All Screens Dolby Atmos • Malayalam, English, Hindi &amp; Tamil • Overlap &amp; Buffer Check</div>
       </div>
       <div class="header-badges">
         <span class="atmos-badge">DOLBY ATMOS</span>
@@ -216,13 +216,15 @@
           <div>
             <label for="movieLang">Language</label>
             <select id="movieLang" onchange="toggleMalayalamField()" required>
-              <option value="MALAYALAM">Malayalam (Print in Malayalam)</option>
-              <option value="OTHER">Other Language (Print in English)</option>
+              <option value="MALAYALAM">Malayalam</option>
+              <option value="ENGLISH">English</option>
+              <option value="HINDI">Hindi</option>
+              <option value="TAMIL">Tamil</option>
             </select>
           </div>
           <div>
             <label for="movieName">Movie Name (English)</label>
-            <input type="text" id="movieName" placeholder="e.g. Marco / Pushpa 2" required />
+            <input type="text" id="movieName" placeholder="e.g. Marco / Leo / Dunki" required />
           </div>
           <div id="malayalamFieldWrap">
             <label for="movieNameMl">Movie Name (Malayalam)</label>
@@ -279,6 +281,16 @@
             <label for="filterScreen">Filter Screen</label>
             <select id="filterScreen">
               <option value="ALL">All Screens</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterLang">Filter Language</label>
+            <select id="filterLang">
+              <option value="ALL">All Languages</option>
+              <option value="MALAYALAM">Malayalam</option>
+              <option value="ENGLISH">English</option>
+              <option value="HINDI">Hindi</option>
+              <option value="TAMIL">Tamil</option>
             </select>
           </div>
           <div>
@@ -340,8 +352,15 @@
   <div id="printArea"></div>
 
   <script>
-    const STORAGE_KEY = 'theatre_scheduler_shows_v4_bilingual';
+    const STORAGE_KEY = 'theatre_scheduler_shows_v5_langs';
     let shows = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    const LANG_LABELS = {
+      MALAYALAM: 'Malayalam',
+      ENGLISH: 'English',
+      HINDI: 'Hindi',
+      TAMIL: 'Tamil'
+    };
 
     function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -386,9 +405,7 @@
       const lang = show.lang || 'MALAYALAM';
       const en = (show.movie || '').trim();
       const ml = (show.movieMl || '').trim();
-      if (lang === 'MALAYALAM') {
-        return ml || en;
-      }
+      if (lang === 'MALAYALAM') return ml || en;
       return en || ml;
     }
 
@@ -470,6 +487,7 @@
     document.getElementById('cancelEditBtn').addEventListener('click', clearForm);
     document.getElementById('filterDate').addEventListener('change', render);
     document.getElementById('filterScreen').addEventListener('change', render);
+    document.getElementById('filterLang').addEventListener('change', render);
     document.getElementById('filterFormat').addEventListener('change', render);
 
     document.getElementById('showForm').addEventListener('submit', function(e) {
@@ -564,10 +582,12 @@
     function getFilteredShows(dateOverride = null, ignoreFilters = false) {
       const dateVal = dateOverride || document.getElementById('filterDate').value;
       const screenVal = document.getElementById('filterScreen').value;
+      const langVal = document.getElementById('filterLang').value;
       const formatVal = document.getElementById('filterFormat').value;
       return shows
         .filter(s => s.date === dateVal)
         .filter(s => ignoreFilters || screenVal === 'ALL' || s.screen === screenVal)
+        .filter(s => ignoreFilters || langVal === 'ALL' || (s.lang || 'MALAYALAM') === langVal)
         .filter(s => ignoreFilters || formatVal === 'ALL' || (s.format || '2D') === formatVal)
         .sort((a, b) => {
           const sc = a.screen.localeCompare(b.screen, undefined, { numeric: true });
@@ -605,7 +625,7 @@
         const t = calcShowTimes(s);
         const intervalText = t.intervalStart !== null ? minsTo12H(t.intervalStart) : '—';
         const printTitle = getPrintMovieName(s);
-        const langLabel = (s.lang || 'MALAYALAM') === 'MALAYALAM' ? 'Malayalam' : 'Other (EN)';
+        const langLabel = LANG_LABELS[s.lang || 'MALAYALAM'] || 'Malayalam';
         return `
           <tr>
             <td><strong>${s.screen}</strong></td>
@@ -626,7 +646,6 @@
       }).join('');
     }
 
-    // 1. PRINT FOR OPERATORS (Screen-wise: Name, Format, Start, Interval, End)
     function printOperators() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -654,6 +673,7 @@
             <thead>
               <tr>
                 <th>Movie Name</th>
+                <th>Language</th>
                 <th>Format</th>
                 <th>Start Time</th>
                 <th>Interval Time</th>
@@ -665,9 +685,11 @@
         grouped[screen].forEach(s => {
           const t = calcShowTimes(s);
           const intervalText = t.intervalStart !== null ? minsTo12H(t.intervalStart) : '—';
+          const langLabel = LANG_LABELS[s.lang || 'MALAYALAM'] || 'Malayalam';
           html += `
             <tr>
               <td><strong>${getPrintMovieName(s)}</strong></td>
+              <td>${langLabel}</td>
               <td>${s.format || '2D'}</td>
               <td>${minsTo12H(t.start)}</td>
               <td>${intervalText}</td>
@@ -682,7 +704,6 @@
       window.print();
     }
 
-    // 2. PRINT FOR CUSTOMERS & STAFF (Movie Name (Duration) + Format + Show Timings)
     function printCustomers() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -695,10 +716,11 @@
       list.forEach(s => {
         const displayName = getPrintMovieName(s);
         const fmt = s.format || '2D';
-        const key = `${displayName}__${fmt}`;
+        const langLabel = LANG_LABELS[s.lang || 'MALAYALAM'] || 'Malayalam';
+        const key = `${displayName}__${langLabel}__${fmt}`;
         const t = calcShowTimes(s);
         if (!movies[key]) {
-          movies[key] = { name: displayName, format: fmt, duration: t.totalDuration, times: [] };
+          movies[key] = { name: displayName, langLabel, format: fmt, duration: t.totalDuration, times: [] };
         }
         movies[key].times.push(t.start);
       });
@@ -714,7 +736,7 @@
         const uniqueSortedTimes = [...new Set(m.times)].sort((a, b) => a - b).map(minsTo12H);
         html += `
           <div class="cust-card">
-            <div class="cust-movie">${m.name} (${formatDuration(m.duration)}) — ${m.format} • Dolby Atmos</div>
+            <div class="cust-movie">${m.name} (${formatDuration(m.duration)}) — ${m.langLabel} • ${m.format} • Dolby Atmos</div>
             <div class="cust-times">${uniqueSortedTimes.join(' &nbsp;|&nbsp; ')}</div>
           </div>
         `;
