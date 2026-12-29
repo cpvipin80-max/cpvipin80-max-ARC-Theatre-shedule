@@ -239,15 +239,34 @@
       }
 
       .screen-block {
+        --sc-color: #0f294a;
+        --sc-soft: #e2e8f0;
+        --sc-alt: #f8fafc;
         margin-bottom: 14px;
         break-inside: avoid;
         page-break-inside: avoid;
       }
+      .screen-block.screen-1 {
+        --sc-color: #1d4ed8;
+        --sc-soft: #eff6ff;
+        --sc-alt: #f8faff;
+      }
+      .screen-block.screen-2 {
+        --sc-color: #b91c1c;
+        --sc-soft: #fef2f2;
+        --sc-alt: #fff8f8;
+      }
+      .screen-block.screen-3 {
+        --sc-color: #0f172a;
+        --sc-soft: #f1f5f9;
+        --sc-alt: #f8fafc;
+      }
+
       .screen-block h2 {
         font-size: 11pt;
         margin: 0;
         padding: 6px 10px;
-        background: #0f294a !important;
+        background: var(--sc-color) !important;
         color: #fff !important;
         border-radius: 6px 6px 0 0;
         display: flex;
@@ -262,19 +281,22 @@
         font-size: 10pt;
       }
       .print-table th, .print-table td {
-        border: 1px solid #334155;
+        border: 1px solid var(--sc-color);
         padding: 6px 8px;
         text-align: left;
         vertical-align: middle;
         word-wrap: break-word;
       }
       .print-table th {
-        background: #e2e8f0 !important;
-        color: #0f172a;
+        background: var(--sc-soft) !important;
+        color: var(--sc-color);
         font-weight: 700;
       }
+      .print-table td {
+        color: var(--sc-color);
+      }
       .print-table tr:nth-child(even) td {
-        background: #f8fafc !important;
+        background: var(--sc-alt) !important;
       }
 
       .cust-grid {
@@ -562,6 +584,14 @@
       const fmt = show.format || '2D';
       const tag3D = is3DFormat(fmt) ? ' [3D]' : '';
       return `${getPrintMovieName(show)} (${code})${tag3D}`;
+    }
+
+    function getScreenThemeClass(screenName) {
+      const clean = (screenName || '').toLowerCase().trim();
+      if (clean === 'screen 1' || clean === '1' || clean.endsWith(' 1')) return 'screen-1';
+      if (clean === 'screen 2' || clean === '2' || clean.endsWith(' 2')) return 'screen-2';
+      if (clean === 'screen 3' || clean === '3' || clean.endsWith(' 3')) return 'screen-3';
+      return '';
     }
 
     function toggleMalayalamField() {
@@ -901,8 +931,9 @@
       let html = buildPrintHeader('Show Schedule', dateVal);
 
       Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
+        const themeClass = getScreenThemeClass(screen);
         html += `
-          <div class="screen-block">
+          <div class="screen-block ${themeClass}">
             <h2><span>${screen}</span><span>Dolby Atmos</span></h2>
             <table class="print-table">
               <colgroup>
@@ -946,8 +977,9 @@
       let html = buildPrintHeader('Operator Show Sheet', dateVal);
 
       Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
+        const themeClass = getScreenThemeClass(screen);
         html += `
-          <div class="screen-block">
+          <div class="screen-block ${themeClass}">
             <h2><span>${screen}</span><span>Dolby Atmos</span></h2>
             <table class="print-table">
               <colgroup>
