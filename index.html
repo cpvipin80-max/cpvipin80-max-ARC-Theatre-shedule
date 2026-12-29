@@ -552,10 +552,16 @@
       return en || ml;
     }
 
+    function is3DFormat(fmt) {
+      return fmt === '3D' || fmt === '4K 3D';
+    }
+
     function getPrintMovieWithLang(show) {
       const lang = show.lang || 'MALAYALAM';
       const code = LANG_SHORT[lang] || 'MAL';
-      return `${getPrintMovieName(show)} (${code})`;
+      const fmt = show.format || '2D';
+      const tag3D = is3DFormat(fmt) ? ' [3D]' : '';
+      return `${getPrintMovieName(show)} (${code})${tag3D}`;
     }
 
     function toggleMalayalamField() {
