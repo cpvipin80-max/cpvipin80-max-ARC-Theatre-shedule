@@ -281,23 +281,65 @@
         font-size: 10pt;
       }
       .print-table th, .print-table td {
-        border: 1px solid var(--sc-color);
+        border: 1px solid #334155;
         padding: 6px 8px;
         text-align: left;
         vertical-align: middle;
         word-wrap: break-word;
       }
-      .print-table th {
+      .screen-block .print-table th,
+      .screen-block .print-table td {
+        border-color: var(--sc-color);
+      }
+      .screen-block .print-table th {
         background: var(--sc-soft) !important;
         color: var(--sc-color);
         font-weight: 700;
       }
-      .print-table td {
+      .screen-block .print-table td {
         color: var(--sc-color);
       }
-      .print-table tr:nth-child(even) td {
+      .screen-block .print-table tr:nth-child(even) td {
         background: var(--sc-alt) !important;
       }
+
+      /* Time-wise Color Timeline Table */
+      .timeline-table th {
+        background: #0f294a !important;
+        color: #fff !important;
+      }
+      .timeline-table tr.row-screen-1 td {
+        background: #eff6ff !important;
+        color: #1d4ed8;
+        border-left: 5px solid #1d4ed8;
+      }
+      .timeline-table tr.row-screen-2 td {
+        background: #fef2f2 !important;
+        color: #b91c1c;
+        border-left: 5px solid #b91c1c;
+      }
+      .timeline-table tr.row-screen-3 td {
+        background: #f1f5f9 !important;
+        color: #0f172a;
+        border-left: 5px solid #0f172a;
+      }
+      .timeline-table tr.row-default td {
+        background: #ffffff !important;
+        color: #0f294a;
+        border-left: 5px solid #0f294a;
+      }
+      .sc-pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 99px;
+        font-size: 8.8pt;
+        font-weight: 700;
+        color: #fff !important;
+      }
+      .pill-screen-1 { background: #1d4ed8 !important; }
+      .pill-screen-2 { background: #b91c1c !important; }
+      .pill-screen-3 { background: #0f172a !important; }
+      .pill-default  { background: #0f294a !important; }
 
       .cust-grid {
         display: grid;
@@ -381,9 +423,9 @@
               <option value="ENGLISH">ENG</option>
             </select>
           </div>
-          <div id="englishFieldWrap">
-            <label for="movieName" id="englishLabel">Movie Name (English — Optional for MAL)</label>
-            <input type="text" id="movieName" placeholder="e.g. Marco / Leo / Dunki" />
+          <div id="englishFieldWrap" style="display:none;">
+            <label for="movieName">Movie Name (English)</label>
+            <input type="text" id="movieName" placeholder="e.g. Leo / Dunki / Dune" />
           </div>
           <div id="malayalamFieldWrap">
             <label for="movieNameMl">Movie Name (Malayalam)</label>
@@ -467,6 +509,7 @@
         </div>
 
         <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="success" onclick="printTimelineColor()">Print: Timeline (Time-wise Color)</button>
           <button type="button" class="success" onclick="printSchedule()">Print: Schedule (Screen-wise)</button>
           <button type="button" class="success" onclick="printOperators()">Print: Operators (Screen-wise)</button>
           <button type="button" class="success" onclick="printCustomers()">Print: Customers &amp; Staff</button>
@@ -570,8 +613,7 @@
       const lang = show.lang || 'MALAYALAM';
       const en = (show.movie || '').trim();
       const ml = (show.movieMl || '').trim();
-      if (lang === 'MALAYALAM') return ml || en;
-      return en || ml;
+      return lang === 'MALAYALAM' ? (ml || en) : (en || ml);
     }
 
     function is3DFormat(fmt) {
@@ -583,7 +625,8 @@
       const code = LANG_SHORT[lang] || 'MAL';
       const fmt = show.format || '2D';
       const tag3D = is3DFormat(fmt) ? ' [3D]' : '';
-      return `${getPrintMovieName(show)} (${code})${tag3D}`;
+      const title = getPrintMovieName(show) || '—';
+      return `${title} (${code})${tag3D}`;
     }
 
     function getScreenThemeClass(screenName) {
@@ -594,23 +637,41 @@
       return '';
     }
 
+    function getTimelineRowClass(screenName) {
+      const theme = getScreenThemeClass(screenName);
+      if (theme === 'screen-1') return 'row-screen-1';
+      if (theme === 'screen-2') return 'row-screen-2';
+      if (theme === 'screen-3') return 'row-screen-3';
+      return 'row-default';
+    }
+
+    function getTimelinePillClass(screenName) {
+      const theme = getScreenThemeClass(screenName);
+      if (theme === 'screen-1') return 'pill-screen-1';
+      if (theme === 'screen-2') return 'pill-screen-2';
+      if (theme === 'screen-3') return 'pill-screen-3';
+      return 'pill-default';
+    }
+
     function toggleMalayalamField() {
       const lang = document.getElementById('movieLang').value;
-      const wrap = document.getElementById('malayalamFieldWrap');
-      const mlInput = document.getElementById('movieNameMl');
+      const enWrap = document.getElementById('englishFieldWrap');
+      const mlWrap = document.getElementById('malayalamFieldWrap');
       const enInput = document.getElementById('movieName');
-      const enLabel = document.getElementById('englishLabel');
+      const mlInput = document.getElementById('movieNameMl');
 
       if (lang === 'MALAYALAM') {
-        wrap.style.display = 'block';
+        mlWrap.style.display = 'block';
         mlInput.required = true;
+        enWrap.style.display = 'none';
         enInput.required = false;
-        enLabel.textContent = 'Movie Name (English — Optional)';
+        enInput.value = '';
       } else {
-        wrap.style.display = 'none';
-        mlInput.required = false;
+        enWrap.style.display = 'block';
         enInput.required = true;
-        enLabel.textContent = 'Movie Name (English)';
+        mlWrap.style.display = 'none';
+        mlInput.required = false;
+        mlInput.value = '';
       }
     }
 
@@ -697,7 +758,7 @@
         return;
       }
       if (lang !== 'MALAYALAM' && !movieEn) {
-        showMessage('formMsg', 'Please enter the movie title.', 'error');
+        showMessage('formMsg', 'Please enter the English title for non-Malayalam movies.', 'error');
         return;
       }
 
@@ -706,7 +767,7 @@
         date: document.getElementById('showDate').value,
         screen: document.getElementById('screenName').value.trim(),
         lang,
-        movie: movieEn,
+        movie: lang === 'MALAYALAM' ? '' : movieEn,
         movieMl: lang === 'MALAYALAM' ? movieMl : '',
         format: document.getElementById('formatType').value || '2D',
         startTime: document.getElementById('startTime').value,
@@ -756,8 +817,9 @@
       document.getElementById('showDate').value = s.date;
       document.getElementById('screenName').value = s.screen;
       document.getElementById('movieLang').value = s.lang || 'MALAYALAM';
-      document.getElementById('movieName').value = s.movie || '';
-      document.getElementById('movieNameMl').value = s.movieMl || '';
+      toggleMalayalamField();
+      document.getElementById('movieName').value = (s.lang || 'MALAYALAM') === 'MALAYALAM' ? '' : (s.movie || '');
+      document.getElementById('movieNameMl').value = (s.lang || 'MALAYALAM') === 'MALAYALAM' ? (s.movieMl || '') : '';
       document.getElementById('formatType').value = s.format || '2D';
       document.getElementById('startTime').value = s.startTime;
       document.getElementById('runtimeMins').value = s.runtimeMins;
@@ -767,7 +829,6 @@
       document.getElementById('formTitle').textContent = 'Edit Show';
       document.getElementById('saveBtn').textContent = 'Update Show';
       document.getElementById('cancelEditBtn').style.display = 'inline-block';
-      toggleMalayalamField();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -823,12 +884,12 @@
       tbody.innerHTML = list.map(s => {
         const t = calcShowTimes(s);
         const intervalText = t.intervalStart !== null ? minsTo12H(t.intervalStart) : '—';
-        const printTitle = getPrintMovieName(s);
+        const printTitle = getPrintMovieName(s) || '—';
         const langCode = LANG_SHORT[s.lang || 'MALAYALAM'] || 'MAL';
         return `
           <tr>
             <td><strong>${s.screen}</strong></td>
-            <td><strong>${printTitle}</strong>${s.movie && s.lang === 'MALAYALAM' ? `<div style="font-size:0.75rem;color:#6b7280;">EN: ${s.movie}</div>` : ''}</td>
+            <td><strong>${printTitle}</strong></td>
             <td><span class="lang-badge">${langCode}</span></td>
             <td><span class="badge">${s.format || '2D'}</span></td>
             <td>${formatDuration(t.runtime)}</td>
@@ -859,8 +920,8 @@
       }
 
       const headers = [
-        'Date', 'Screen', 'Audio', 'Movie Name (Print)', 'English Name',
-        'Language', 'Format', 'Runtime', 'Interval (mins)', 'Start Time',
+        'Date', 'Screen', 'Audio', 'Movie Name (Print)', 'Language',
+        'Format', 'Runtime', 'Interval (mins)', 'Start Time',
         'Interval Time', 'End Time', 'Buffer (mins)'
       ];
 
@@ -869,7 +930,7 @@
         const langCode = LANG_SHORT[s.lang || 'MALAYALAM'] || 'MAL';
         return [
           formatDMY(s.date), s.screen, 'Dolby Atmos', getPrintMovieWithLang(s),
-          s.movie || '', langCode, s.format || '2D', formatDuration(t.runtime),
+          langCode, s.format || '2D', formatDuration(t.runtime),
           t.intervalDur, minsTo12H(t.start),
           t.intervalStart !== null ? minsTo12H(t.intervalStart) : '',
           minsTo12H(t.end), s.bufferMins ?? 0
@@ -917,6 +978,58 @@
         grouped[s.screen].push(s);
       });
       return grouped;
+    }
+
+    function printTimelineColor() {
+      const dateVal = document.getElementById('filterDate').value;
+      const list = getFilteredShows(dateVal, true).sort((a, b) => {
+        const diff = timeToMins(a.startTime) - timeToMins(b.startTime);
+        if (diff !== 0) return diff;
+        return a.screen.localeCompare(b.screen, undefined, { numeric: true });
+      });
+
+      if (list.length === 0) {
+        showMessage('toolMsg', 'No shows to print for the selected date.', 'error');
+        return;
+      }
+
+      let html = buildPrintHeader('Show Timeline (Color-wise)', dateVal);
+      html += `
+        <table class="print-table timeline-table">
+          <colgroup>
+            <col style="width:18%;">
+            <col style="width:18%;">
+            <col style="width:46%;">
+            <col style="width:18%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Start Time</th>
+              <th>Screen</th>
+              <th>Movie Name</th>
+              <th>Format</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      list.forEach(s => {
+        const t = calcShowTimes(s);
+        const rowClass = getTimelineRowClass(s.screen);
+        const pillClass = getTimelinePillClass(s.screen);
+        html += `
+          <tr class="${rowClass}">
+            <td><strong>${minsTo12H(t.start)}</strong></td>
+            <td><span class="sc-pill ${pillClass}">${s.screen}</span></td>
+            <td><strong>${getPrintMovieWithLang(s)}</strong></td>
+            <td>${s.format || '2D'}</td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table>` + buildPrintFooter();
+      document.getElementById('printArea').innerHTML = html;
+      window.print();
     }
 
     function printSchedule() {
