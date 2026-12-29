@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theatre Show Scheduler</title>
+  <title>Theatre Show Scheduler — Dolby Atmos</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -19,7 +19,7 @@
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     header {
       background: var(--primary);
@@ -34,7 +34,8 @@
       margin-bottom: 16px;
     }
     header h1 { margin: 0; font-size: 1.35rem; }
-    header .sub { font-size: 0.85rem; opacity: 0.9; }
+    header .sub { font-size: 0.85rem; opacity: 0.92; }
+    .header-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .card {
       background: var(--card);
@@ -109,10 +110,18 @@
       display: inline-block;
       background: #e0e7ff;
       color: #1e3a8a;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 99px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
+    }
+    .atmos-badge {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     /* PRINT AREA */
@@ -166,9 +175,12 @@
     <header>
       <div>
         <h1>Theatre Show Scheduler</h1>
-        <div class="sub">Screen-wise Scheduling • Overlap &amp; Buffer Check • Operator &amp; Customer Prints</div>
+        <div class="sub">All Screens Dolby Atmos • Overlap &amp; Buffer Check • Operator &amp; Customer Prints</div>
       </div>
-      <div id="todayBadge" class="badge" style="background:#fff;color:#1e3a8a;"></div>
+      <div class="header-badges">
+        <span class="atmos-badge">DOLBY ATMOS</span>
+        <span id="todayBadge" class="badge" style="background:#fff;color:#1e3a8a;"></span>
+      </div>
     </header>
 
     <!-- ADD / EDIT FORM -->
@@ -194,6 +206,15 @@
           <div>
             <label for="movieName">Movie Name</label>
             <input type="text" id="movieName" placeholder="Enter movie name" required />
+          </div>
+          <div>
+            <label for="formatType">Format</label>
+            <select id="formatType" required>
+              <option value="2D">2D</option>
+              <option value="3D">3D</option>
+              <option value="4K">4K</option>
+              <option value="4K 3D">4K 3D</option>
+            </select>
           </div>
           <div>
             <label for="startTime">Start Time</label>
@@ -239,6 +260,16 @@
               <option value="ALL">All Screens</option>
             </select>
           </div>
+          <div>
+            <label for="filterFormat">Filter Format</label>
+            <select id="filterFormat">
+              <option value="ALL">All Formats</option>
+              <option value="2D">2D</option>
+              <option value="3D">3D</option>
+              <option value="4K">4K</option>
+              <option value="4K 3D">4K 3D</option>
+            </select>
+          </div>
           <button type="button" class="outline" onclick="setToday()">Today</button>
           <button type="button" class="outline" onclick="setTomorrow()">Tomorrow</button>
         </div>
@@ -261,13 +292,14 @@
 
     <!-- SCHEDULE TABLE -->
     <section class="card">
-      <h2>Scheduled Shows <span id="viewDateLabel" class="badge"></span></h2>
+      <h2>Scheduled Shows <span id="viewDateLabel" class="badge"></span> <span class="atmos-badge">Dolby Atmos</span></h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Screen</th>
               <th>Movie Name</th>
+              <th>Format</th>
               <th>Duration</th>
               <th>Start Time</th>
               <th>Interval Time</th>
@@ -286,10 +318,9 @@
   <div id="printArea"></div>
 
   <script>
-    const STORAGE_KEY = 'theatre_scheduler_shows_v2';
+    const STORAGE_KEY = 'theatre_scheduler_shows_v3_atmos';
     let shows = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 
-    // Helpers
     function pad(n) { return String(n).padStart(2, '0'); }
 
     function todayISO() {
@@ -380,6 +411,7 @@
       document.getElementById('showForm').reset();
       document.getElementById('editId').value = '';
       document.getElementById('showDate').value = document.getElementById('filterDate').value || todayISO();
+      document.getElementById('formatType').value = '2D';
       document.getElementById('intervalDur').value = 15;
       document.getElementById('bufferMins').value = 10;
       document.getElementById('formTitle').textContent = 'Add Show';
@@ -390,8 +422,8 @@
     document.getElementById('cancelEditBtn').addEventListener('click', clearForm);
     document.getElementById('filterDate').addEventListener('change', render);
     document.getElementById('filterScreen').addEventListener('change', render);
+    document.getElementById('filterFormat').addEventListener('change', render);
 
-    // Add / Update Show with Overlap & Buffer Validation
     document.getElementById('showForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const editId = document.getElementById('editId').value;
@@ -400,6 +432,7 @@
         date: document.getElementById('showDate').value,
         screen: document.getElementById('screenName').value.trim(),
         movie: document.getElementById('movieName').value.trim(),
+        format: document.getElementById('formatType').value || '2D',
         startTime: document.getElementById('startTime').value,
         runtimeMins: Number(document.getElementById('runtimeMins').value),
         intervalOffset: document.getElementById('intervalOffset').value === '' ? '' : Number(document.getElementById('intervalOffset').value),
@@ -409,7 +442,6 @@
 
       const nTimes = calcShowTimes(newShow);
 
-      // Overlap validation (including cleaning buffer)
       for (const s of shows) {
         if (s.id === newShow.id) continue;
         if (s.date !== newShow.date) continue;
@@ -448,6 +480,7 @@
       document.getElementById('showDate').value = s.date;
       document.getElementById('screenName').value = s.screen;
       document.getElementById('movieName').value = s.movie;
+      document.getElementById('formatType').value = s.format || '2D';
       document.getElementById('startTime').value = s.startTime;
       document.getElementById('runtimeMins').value = s.runtimeMins;
       document.getElementById('intervalOffset').value = s.intervalOffset;
@@ -466,12 +499,14 @@
       render();
     }
 
-    function getFilteredShows(dateOverride = null, ignoreScreenFilter = false) {
+    function getFilteredShows(dateOverride = null, ignoreFilters = false) {
       const dateVal = dateOverride || document.getElementById('filterDate').value;
       const screenVal = document.getElementById('filterScreen').value;
+      const formatVal = document.getElementById('filterFormat').value;
       return shows
         .filter(s => s.date === dateVal)
-        .filter(s => ignoreScreenFilter || screenVal === 'ALL' || s.screen === screenVal)
+        .filter(s => ignoreFilters || screenVal === 'ALL' || s.screen === screenVal)
+        .filter(s => ignoreFilters || formatVal === 'ALL' || (s.format || '2D') === formatVal)
         .sort((a, b) => {
           const sc = a.screen.localeCompare(b.screen, undefined, { numeric: true });
           if (sc !== 0) return sc;
@@ -500,7 +535,7 @@
       const tbody = document.getElementById('showsBody');
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#6b7280;padding:18px;">No shows scheduled for ${formatDMY(dateVal)}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#6b7280;padding:18px;">No shows scheduled for ${formatDMY(dateVal)}.</td></tr>`;
         return;
       }
 
@@ -511,6 +546,7 @@
           <tr>
             <td><strong>${s.screen}</strong></td>
             <td>${s.movie}</td>
+            <td><span class="badge">${s.format || '2D'}</span></td>
             <td>${formatDuration(t.totalDuration)}</td>
             <td>${minsTo12H(t.start)}</td>
             <td>${intervalText}</td>
@@ -525,7 +561,7 @@
       }).join('');
     }
 
-    // 1. PRINT FOR OPERATORS (Screen-wise: Name, Start, Interval, End)
+    // 1. PRINT FOR OPERATORS (Screen-wise: Name, Format, Start, Interval, End)
     function printOperators() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -542,17 +578,18 @@
 
       let html = `
         <div class="print-header">
-          <h1>Operator Show Sheet</h1>
+          <h1>Operator Show Sheet — Dolby Atmos</h1>
           <p>Date: <strong>${formatDMY(dateVal)}</strong></p>
         </div>
       `;
 
       Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
-        html += `<div class="screen-block"><h2>${screen}</h2>
+        html += `<div class="screen-block"><h2>${screen} (Dolby Atmos)</h2>
           <table class="print-table">
             <thead>
               <tr>
                 <th>Movie Name</th>
+                <th>Format</th>
                 <th>Start Time</th>
                 <th>Interval Time</th>
                 <th>End Time</th>
@@ -566,6 +603,7 @@
           html += `
             <tr>
               <td><strong>${s.movie}</strong></td>
+              <td>${s.format || '2D'}</td>
               <td>${minsTo12H(t.start)}</td>
               <td>${intervalText}</td>
               <td>${minsTo12H(t.end)}</td>
@@ -579,7 +617,7 @@
       window.print();
     }
 
-    // 2. PRINT FOR CUSTOMERS & STAFF (Movie Name (Duration) + Show Timings)
+    // 2. PRINT FOR CUSTOMERS & STAFF (Movie Name (Duration) + Format + Show Timings)
     function printCustomers() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -588,20 +626,20 @@
         return;
       }
 
-      // Group by Movie Name
       const movies = {};
       list.forEach(s => {
-        const key = s.movie.trim();
+        const fmt = s.format || '2D';
+        const key = `${s.movie.trim()}__${fmt}`;
         const t = calcShowTimes(s);
         if (!movies[key]) {
-          movies[key] = { name: key, duration: t.totalDuration, times: [] };
+          movies[key] = { name: s.movie.trim(), format: fmt, duration: t.totalDuration, times: [] };
         }
         movies[key].times.push(t.start);
       });
 
       let html = `
         <div class="print-header">
-          <h1>Show Timings</h1>
+          <h1>Show Timings — Dolby Atmos</h1>
           <p>Date: <strong>${formatDMY(dateVal)}</strong></p>
         </div>
       `;
@@ -610,7 +648,7 @@
         const uniqueSortedTimes = [...new Set(m.times)].sort((a, b) => a - b).map(minsTo12H);
         html += `
           <div class="cust-card">
-            <div class="cust-movie">${m.name} (${formatDuration(m.duration)})</div>
+            <div class="cust-movie">${m.name} (${formatDuration(m.duration)}) — ${m.format} • Dolby Atmos</div>
             <div class="cust-times">${uniqueSortedTimes.join(' &nbsp;|&nbsp; ')}</div>
           </div>
         `;
@@ -620,12 +658,11 @@
       window.print();
     }
 
-    // Backup / Restore JSON
     function exportJSON() {
       const blob = new Blob([JSON.stringify(shows, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `theatre-schedule-${formatDMY(todayISO())}.json`;
+      a.download = `theatre-schedule-atmos-${formatDMY(todayISO())}.json`;
       a.click();
       showMessage('toolMsg', 'JSON backup downloaded.', 'ok');
     }
