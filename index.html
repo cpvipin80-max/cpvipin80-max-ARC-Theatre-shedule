@@ -188,7 +188,7 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 8mm;
       }
 
       html, body {
@@ -201,13 +201,17 @@
       }
 
       .no-print { display: none !important; }
-      #printArea { display: block !important; width: 100% !important; }
+      #printArea {
+        display: block !important;
+        width: 100% !important;
+        min-height: calc(297mm - 16mm);
+      }
 
       .print-header {
         border: 2px solid #0f294a;
         border-radius: 8px;
-        padding: 10px 14px;
-        margin-bottom: 14px;
+        padding: 8px 14px;
+        margin-bottom: 10px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -217,14 +221,14 @@
       }
       .print-header h1 {
         margin: 0;
-        font-size: 14.5pt;
+        font-size: 14pt;
         color: #0f294a;
         text-transform: uppercase;
       }
       .print-header .meta {
         text-align: right;
-        font-size: 9.8pt;
-        line-height: 1.35;
+        font-size: 9.5pt;
+        line-height: 1.3;
       }
       .atmos-tag {
         display: inline-block;
@@ -233,11 +237,84 @@
         border: 1px solid #f59e0b;
         padding: 1px 7px;
         border-radius: 99px;
-        font-size: 8.5pt;
+        font-size: 8pt;
         font-weight: 700;
-        margin-top: 4px;
+        margin-top: 3px;
       }
 
+      /* Full-page A4 Schedule Layout */
+      .sched-a4-wrap {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: calc(297mm - 66mm);
+      }
+      .sched-screen-box {
+        --sc-color: #0f294a;
+        --sc-soft: #f1f5f9;
+        flex: 1 1 auto;
+        border: 2.5px solid var(--sc-color);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--sc-soft) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .sched-screen-box.screen-1 {
+        --sc-color: #1d4ed8;
+        --sc-soft: #eff6ff;
+      }
+      .sched-screen-box.screen-2 {
+        --sc-color: #b91c1c;
+        --sc-soft: #fef2f2;
+      }
+      .sched-screen-box.screen-3 {
+        --sc-color: #0f172a;
+        --sc-soft: #f1f5f9;
+      }
+      .sched-screen-title {
+        background: var(--sc-color) !important;
+        color: #fff !important;
+        padding: 6px 12px;
+        font-size: 12pt;
+        font-weight: 800;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .sched-movies-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .sched-movie-item {
+        background: #fff !important;
+        border: 1.5px solid var(--sc-color);
+        border-radius: 8px;
+        padding: 8px 10px;
+        text-align: center;
+      }
+      .sched-movie-name {
+        font-size: 16.5pt;
+        font-weight: 800;
+        color: var(--sc-color);
+        line-height: 1.25;
+      }
+      .sched-movie-times {
+        margin-top: 4px;
+        font-size: 15pt;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.25;
+      }
+
+      /* Other Print Blocks */
       .screen-block {
         --sc-color: #0f294a;
         --sc-soft: #e2e8f0;
@@ -246,21 +323,9 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .screen-block.screen-1 {
-        --sc-color: #1d4ed8;
-        --sc-soft: #eff6ff;
-        --sc-alt: #f8faff;
-      }
-      .screen-block.screen-2 {
-        --sc-color: #b91c1c;
-        --sc-soft: #fef2f2;
-        --sc-alt: #fff8f8;
-      }
-      .screen-block.screen-3 {
-        --sc-color: #0f172a;
-        --sc-soft: #f1f5f9;
-        --sc-alt: #f8fafc;
-      }
+      .screen-block.screen-1 { --sc-color: #1d4ed8; --sc-soft: #eff6ff; --sc-alt: #f8faff; }
+      .screen-block.screen-2 { --sc-color: #b91c1c; --sc-soft: #fef2f2; --sc-alt: #fff8f8; }
+      .screen-block.screen-3 { --sc-color: #0f172a; --sc-soft: #f1f5f9; --sc-alt: #f8fafc; }
 
       .screen-block h2 {
         font-size: 11pt;
@@ -288,64 +353,23 @@
         word-wrap: break-word;
       }
       .screen-block .print-table th,
-      .screen-block .print-table td {
-        border-color: var(--sc-color);
-      }
-      .screen-block .print-table th {
-        background: var(--sc-soft) !important;
-        color: var(--sc-color);
-        font-weight: 700;
-      }
-      .screen-block .print-table td {
-        color: var(--sc-color);
-      }
-      .screen-block .print-table tr:nth-child(even) td {
-        background: var(--sc-alt) !important;
-      }
+      .screen-block .print-table td { border-color: var(--sc-color); }
+      .screen-block .print-table th { background: var(--sc-soft) !important; color: var(--sc-color); font-weight: 700; }
+      .screen-block .print-table td { color: var(--sc-color); }
+      .screen-block .print-table tr:nth-child(even) td { background: var(--sc-alt) !important; }
 
-      /* Time-wise Color Timeline Table */
-      .timeline-table th {
-        background: #0f294a !important;
-        color: #fff !important;
-      }
-      .timeline-table tr.row-screen-1 td {
-        background: #eff6ff !important;
-        color: #1d4ed8;
-        border-left: 5px solid #1d4ed8;
-      }
-      .timeline-table tr.row-screen-2 td {
-        background: #fef2f2 !important;
-        color: #b91c1c;
-        border-left: 5px solid #b91c1c;
-      }
-      .timeline-table tr.row-screen-3 td {
-        background: #f1f5f9 !important;
-        color: #0f172a;
-        border-left: 5px solid #0f172a;
-      }
-      .timeline-table tr.row-default td {
-        background: #ffffff !important;
-        color: #0f294a;
-        border-left: 5px solid #0f294a;
-      }
-      .sc-pill {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 99px;
-        font-size: 8.8pt;
-        font-weight: 700;
-        color: #fff !important;
-      }
+      .timeline-table th { background: #0f294a !important; color: #fff !important; }
+      .timeline-table tr.row-screen-1 td { background: #eff6ff !important; color: #1d4ed8; border-left: 5px solid #1d4ed8; }
+      .timeline-table tr.row-screen-2 td { background: #fef2f2 !important; color: #b91c1c; border-left: 5px solid #b91c1c; }
+      .timeline-table tr.row-screen-3 td { background: #f1f5f9 !important; color: #0f172a; border-left: 5px solid #0f172a; }
+      .timeline-table tr.row-default td { background: #ffffff !important; color: #0f294a; border-left: 5px solid #0f294a; }
+      .sc-pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 8.8pt; font-weight: 700; color: #fff !important; }
       .pill-screen-1 { background: #1d4ed8 !important; }
       .pill-screen-2 { background: #b91c1c !important; }
       .pill-screen-3 { background: #0f172a !important; }
       .pill-default  { background: #0f294a !important; }
 
-      .cust-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
+      .cust-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
       .cust-card {
         border: 1px solid #334155;
         border-left: 5px solid #d97706;
@@ -355,21 +379,12 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .cust-movie {
-        font-size: 11.5pt;
-        font-weight: 700;
-        margin-bottom: 4px;
-        color: #0f294a;
-      }
-      .cust-times {
-        font-size: 10.5pt;
-        color: #1e293b;
-        line-height: 1.45;
-      }
+      .cust-movie { font-size: 11.5pt; font-weight: 700; margin-bottom: 4px; color: #0f294a; }
+      .cust-times { font-size: 10.5pt; color: #1e293b; line-height: 1.45; }
 
       .print-footer {
-        margin-top: 14px;
-        padding-top: 6px;
+        margin-top: 10px;
+        padding-top: 5px;
         border-top: 1.5px solid #0f294a;
         font-size: 8.5pt;
         color: #475569;
@@ -510,7 +525,7 @@
 
         <div class="btn-row" style="margin-top:0;">
           <button type="button" class="success" onclick="printTimelineColor()">Print: Timeline (Time-wise Color)</button>
-          <button type="button" class="success" onclick="printSchedule()">Print: Schedule (Screen-wise)</button>
+          <button type="button" class="success" onclick="printSchedule()">Print: Schedule (A4 Color)</button>
           <button type="button" class="success" onclick="printOperators()">Print: Operators (Screen-wise)</button>
           <button type="button" class="success" onclick="printCustomers()">Print: Customers &amp; Staff</button>
         </div>
@@ -620,6 +635,7 @@
       return fmt === '3D' || fmt === '4K 3D';
     }
 
+    // For Operators, Customers, Timeline & CSV
     function getPrintMovieWithLang(show) {
       const lang = show.lang || 'MALAYALAM';
       const code = LANG_SHORT[lang] || 'MAL';
@@ -627,6 +643,17 @@
       const tag3D = is3DFormat(fmt) ? ' [3D]' : '';
       const title = getPrintMovieName(show) || '—';
       return `${title} (${code})${tag3D}`;
+    }
+
+    // Schedule Print Title: Malayalam has NO language code; non-Malayalam has short form; duration in brackets
+    function getScheduleMovieTitle(show) {
+      const lang = show.lang || 'MALAYALAM';
+      const title = getPrintMovieName(show) || '—';
+      const runtime = Number(show.runtimeMins || 0);
+      const durText = runtime > 0 ? ` (${formatDuration(runtime)})` : '';
+      const langText = lang === 'MALAYALAM' ? '' : ` (${LANG_SHORT[lang] || 'ENG'})`;
+      const tag3D = is3DFormat(show.format || '2D') ? ' [3D]' : '';
+      return `${title}${langText}${durText}${tag3D}`;
     }
 
     function getScreenThemeClass(screenName) {
@@ -1032,6 +1059,7 @@
       window.print();
     }
 
+    // FULL A4 COLOR SCHEDULE PRINT
     function printSchedule() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -1041,39 +1069,43 @@
       }
 
       const grouped = groupByScreen(list);
-      let html = buildPrintHeader('Show Schedule', dateVal);
+      let html = buildPrintHeader('Show Schedule', dateVal) + '<div class="sched-a4-wrap">';
 
       Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
         const themeClass = getScreenThemeClass(screen);
-        html += `
-          <div class="screen-block ${themeClass}">
-            <h2><span>${screen}</span><span>Dolby Atmos</span></h2>
-            <table class="print-table">
-              <colgroup>
-                <col style="width:70%;">
-                <col style="width:30%;">
-              </colgroup>
-              <thead>
-                <tr>
-                  <th>Movie Name</th>
-                  <th>Start Time</th>
-                </tr>
-              </thead>
-              <tbody>
-        `;
+
+        // Group same movie title + runtime + format within screen so timings stay together
+        const movieMap = {};
         grouped[screen].forEach(s => {
+          const title = getScheduleMovieTitle(s);
           const t = calcShowTimes(s);
+          const key = `${title}`;
+          if (!movieMap[key]) {
+            movieMap[key] = { title, times: [] };
+          }
+          movieMap[key].times.push(t.start);
+        });
+
+        html += `
+          <div class="sched-screen-box ${themeClass}">
+            <div class="sched-screen-title"><span>${screen}</span><span>Dolby Atmos</span></div>
+            <div class="sched-movies-list">
+        `;
+
+        Object.values(movieMap).forEach(m => {
+          const sortedTimes = [...new Set(m.times)].sort((a, b) => a - b).map(minsTo12H);
           html += `
-            <tr>
-              <td><strong>${getPrintMovieWithLang(s)}</strong></td>
-              <td>${minsTo12H(t.start)}</td>
-            </tr>
+            <div class="sched-movie-item">
+              <div class="sched-movie-name">${m.title}</div>
+              <div class="sched-movie-times">${sortedTimes.join('  •  ')}</div>
+            </div>
           `;
         });
-        html += `</tbody></table></div>`;
+
+        html += `</div></div>`;
       });
 
-      html += buildPrintFooter();
+      html += '</div>' + buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
       window.print();
     }
