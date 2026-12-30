@@ -263,18 +263,10 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .sched-screen-box.screen-1 {
-        --sc-color: #1d4ed8;
-        --sc-soft: #eff6ff;
-      }
-      .sched-screen-box.screen-2 {
-        --sc-color: #b91c1c;
-        --sc-soft: #fef2f2;
-      }
-      .sched-screen-box.screen-3 {
-        --sc-color: #0f172a;
-        --sc-soft: #f1f5f9;
-      }
+      .sched-screen-box.screen-1 { --sc-color: #1d4ed8; --sc-soft: #eff6ff; }
+      .sched-screen-box.screen-2 { --sc-color: #b91c1c; --sc-soft: #fef2f2; }
+      .sched-screen-box.screen-3 { --sc-color: #0f172a; --sc-soft: #f1f5f9; }
+
       .sched-screen-title {
         background: var(--sc-color) !important;
         color: #fff !important;
@@ -313,6 +305,28 @@
         color: #0f172a;
         line-height: 1.25;
       }
+
+      /* Auto-fit density modes for Schedule A4 */
+      .sched-a4-wrap.density-compact { gap: 7px; }
+      .sched-a4-wrap.density-compact .sched-screen-title { padding: 5px 10px; font-size: 11pt; }
+      .sched-a4-wrap.density-compact .sched-movies-list { padding: 6px 10px; gap: 6px; }
+      .sched-a4-wrap.density-compact .sched-movie-item { padding: 6px 8px; }
+      .sched-a4-wrap.density-compact .sched-movie-name { font-size: 14pt; }
+      .sched-a4-wrap.density-compact .sched-movie-times { font-size: 13pt; margin-top: 2px; }
+
+      .sched-a4-wrap.density-tight { gap: 5px; }
+      .sched-a4-wrap.density-tight .sched-screen-title { padding: 4px 10px; font-size: 10pt; }
+      .sched-a4-wrap.density-tight .sched-movies-list { padding: 5px 8px; gap: 4px; }
+      .sched-a4-wrap.density-tight .sched-movie-item { padding: 4px 7px; border-radius: 6px; }
+      .sched-a4-wrap.density-tight .sched-movie-name { font-size: 12pt; line-height: 1.2; }
+      .sched-a4-wrap.density-tight .sched-movie-times { font-size: 11pt; margin-top: 2px; line-height: 1.2; }
+
+      .sched-a4-wrap.density-ultra { gap: 4px; }
+      .sched-a4-wrap.density-ultra .sched-screen-title { padding: 3px 8px; font-size: 9.5pt; }
+      .sched-a4-wrap.density-ultra .sched-movies-list { padding: 4px 6px; gap: 3px; }
+      .sched-a4-wrap.density-ultra .sched-movie-item { padding: 3px 6px; border-width: 1px; border-radius: 5px; }
+      .sched-a4-wrap.density-ultra .sched-movie-name { font-size: 10.5pt; line-height: 1.15; }
+      .sched-a4-wrap.density-ultra .sched-movie-times { font-size: 9.5pt; margin-top: 1px; line-height: 1.15; }
 
       /* Other Print Blocks */
       .screen-block {
@@ -369,18 +383,109 @@
       .pill-screen-3 { background: #0f172a !important; }
       .pill-default  { background: #0f294a !important; }
 
-      .cust-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-      .cust-card {
-        border: 1px solid #334155;
-        border-left: 5px solid #d97706;
-        border-radius: 6px;
-        padding: 9px 12px;
-        background: #fff !important;
+      /* Full-page A4 Customers & Staff Layout */
+      .cust-a4-wrap {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: 10px;
+        min-height: calc(297mm - 66mm);
+      }
+      .cust-a4-card {
+        --sc-color: #d97706;
+        --sc-soft: #fffbeb;
+        flex: 1 1 auto;
+        border: 2.5px solid var(--sc-color);
+        border-left: 8px solid var(--sc-color);
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: var(--sc-soft) !important;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .cust-movie { font-size: 11.5pt; font-weight: 700; margin-bottom: 4px; color: #0f294a; }
-      .cust-times { font-size: 10.5pt; color: #1e293b; line-height: 1.45; }
+      .cust-a4-card.screen-1 { --sc-color: #1d4ed8; --sc-soft: #eff6ff; }
+      .cust-a4-card.screen-2 { --sc-color: #b91c1c; --sc-soft: #fef2f2; }
+      .cust-a4-card.screen-3 { --sc-color: #0f172a; --sc-soft: #f1f5f9; }
+
+      .cust-a4-top {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .cust-a4-movie {
+        font-size: 16.5pt;
+        font-weight: 800;
+        color: var(--sc-color);
+        line-height: 1.25;
+      }
+      .cust-a4-screen-pill {
+        background: #0f294a !important;
+        color: #fff !important;
+        padding: 2px 9px;
+        border-radius: 99px;
+        font-size: 9.5pt;
+        font-weight: 700;
+      }
+      .cust-a4-screen-pill.screen-1 { background: #1d4ed8 !important; }
+      .cust-a4-screen-pill.screen-2 { background: #b91c1c !important; }
+      .cust-a4-screen-pill.screen-3 { background: #0f172a !important; }
+
+      .cust-slots-wrap {
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+      .cust-slot-chip {
+        --chip-color: #0f294a;
+        --chip-soft: #f1f5f9;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px;
+        border-radius: 99px;
+        border: 1.5px solid var(--chip-color);
+        background: var(--chip-soft) !important;
+        color: var(--chip-color);
+        font-size: 11.5pt;
+        font-weight: 700;
+      }
+      .cust-slot-chip.screen-1 { --chip-color: #1d4ed8; --chip-soft: #eff6ff; }
+      .cust-slot-chip.screen-2 { --chip-color: #b91c1c; --chip-soft: #fef2f2; }
+      .cust-slot-chip.screen-3 { --chip-color: #0f172a; --sc-soft: #f1f5f9; }
+
+      .cust-slot-sc {
+        background: var(--chip-color) !important;
+        color: #fff !important;
+        padding: 1px 6px;
+        border-radius: 99px;
+        font-size: 8.8pt;
+        font-weight: 700;
+      }
+
+      /* Auto-fit density modes for Customers & Staff A4 */
+      .cust-a4-wrap.density-compact { gap: 7px; }
+      .cust-a4-wrap.density-compact .cust-a4-card { padding: 7px 12px; }
+      .cust-a4-wrap.density-compact .cust-a4-movie { font-size: 14pt; }
+      .cust-a4-wrap.density-compact .cust-slot-chip { font-size: 10.5pt; padding: 2px 8px; }
+
+      .cust-a4-wrap.density-tight { gap: 5px; }
+      .cust-a4-wrap.density-tight .cust-a4-card { padding: 5px 10px; border-left-width: 6px; }
+      .cust-a4-wrap.density-tight .cust-a4-movie { font-size: 12pt; line-height: 1.2; }
+      .cust-a4-wrap.density-tight .cust-slot-chip { font-size: 9.5pt; padding: 2px 7px; gap: 4px; }
+
+      .cust-a4-wrap.density-ultra { gap: 4px; }
+      .cust-a4-wrap.density-ultra .cust-a4-card { padding: 4px 8px; border-width: 1.5px; border-left-width: 5px; border-radius: 7px; }
+      .cust-a4-wrap.density-ultra .cust-a4-movie { font-size: 10.5pt; line-height: 1.15; }
+      .cust-a4-wrap.density-ultra .cust-a4-screen-pill { font-size: 8pt; padding: 1px 7px; }
+      .cust-a4-wrap.density-ultra .cust-slot-chip { font-size: 8.8pt; padding: 1px 6px; gap: 4px; }
 
       .print-footer {
         margin-top: 10px;
@@ -635,7 +740,6 @@
       return fmt === '3D' || fmt === '4K 3D';
     }
 
-    // For Operators, Customers, Timeline & CSV
     function getPrintMovieWithLang(show) {
       const lang = show.lang || 'MALAYALAM';
       const code = LANG_SHORT[lang] || 'MAL';
@@ -645,7 +749,6 @@
       return `${title} (${code})${tag3D}`;
     }
 
-    // Schedule Print Title: Malayalam has NO language code; non-Malayalam has short form; duration in brackets
     function getScheduleMovieTitle(show) {
       const lang = show.lang || 'MALAYALAM';
       const title = getPrintMovieName(show) || '—';
@@ -1059,7 +1162,6 @@
       window.print();
     }
 
-    // FULL A4 COLOR SCHEDULE PRINT
     function printSchedule() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true);
@@ -1069,30 +1171,39 @@
       }
 
       const grouped = groupByScreen(list);
-      let html = buildPrintHeader('Show Schedule', dateVal) + '<div class="sched-a4-wrap">';
+      const screenKeys = Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-      Object.keys(grouped).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(screen => {
-        const themeClass = getScreenThemeClass(screen);
-
-        // Group same movie title + runtime + format within screen so timings stay together
+      let totalCards = 0;
+      const screenData = screenKeys.map(screen => {
         const movieMap = {};
         grouped[screen].forEach(s => {
           const title = getScheduleMovieTitle(s);
           const t = calcShowTimes(s);
-          const key = `${title}`;
-          if (!movieMap[key]) {
-            movieMap[key] = { title, times: [] };
+          if (!movieMap[title]) {
+            movieMap[title] = { title, times: [] };
           }
-          movieMap[key].times.push(t.start);
+          movieMap[title].times.push(t.start);
         });
+        const movies = Object.values(movieMap);
+        totalCards += movies.length;
+        return { screen, themeClass: getScreenThemeClass(screen), movies };
+      });
 
+      const loadScore = totalCards + screenKeys.length;
+      let densityClass = '';
+      if (loadScore >= 16) densityClass = 'density-ultra';
+      else if (loadScore >= 12) densityClass = 'density-tight';
+      else if (loadScore >= 9) densityClass = 'density-compact';
+
+      let html = buildPrintHeader('Show Schedule', dateVal) + `<div class="sched-a4-wrap ${densityClass}">`;
+
+      screenData.forEach(({ screen, themeClass, movies }) => {
         html += `
           <div class="sched-screen-box ${themeClass}">
             <div class="sched-screen-title"><span>${screen}</span><span>Dolby Atmos</span></div>
             <div class="sched-movies-list">
         `;
-
-        Object.values(movieMap).forEach(m => {
+        movies.forEach(m => {
           const sortedTimes = [...new Set(m.times)].sort((a, b) => a - b).map(minsTo12H);
           html += `
             <div class="sched-movie-item">
@@ -1101,7 +1212,6 @@
             </div>
           `;
         });
-
         html += `</div></div>`;
       });
 
@@ -1176,24 +1286,72 @@
 
       const movies = {};
       list.forEach(s => {
-        const displayLabel = getPrintMovieWithLang(s);
+        const displayLabel = getScheduleMovieTitle(s);
         const fmt = s.format || '2D';
         const t = calcShowTimes(s);
         const key = `${displayLabel}__${fmt}__${t.runtime}`;
+
         if (!movies[key]) {
-          movies[key] = { label: displayLabel, format: fmt, runtime: t.runtime, times: [] };
+          movies[key] = {
+            label: displayLabel,
+            format: fmt,
+            runtime: t.runtime,
+            screens: new Set(),
+            slots: []
+          };
         }
-        movies[key].times.push(t.start);
+
+        movies[key].screens.add(s.screen);
+        movies[key].slots.push({
+          startMins: t.start,
+          timeText: minsTo12H(t.start),
+          screen: s.screen,
+          themeClass: getScreenThemeClass(s.screen)
+        });
       });
 
-      let html = buildPrintHeader('Show Timings', dateVal) + '<div class="cust-grid">';
+      const movieList = Object.values(movies);
+      const uniqueScreens = new Set(list.map(s => s.screen)).size;
+      const loadScore = movieList.length + uniqueScreens;
 
-      Object.values(movies).forEach(m => {
-        const uniqueSortedTimes = [...new Set(m.times)].sort((a, b) => a - b).map(minsTo12H);
+      let densityClass = '';
+      if (loadScore >= 16) densityClass = 'density-ultra';
+      else if (loadScore >= 12) densityClass = 'density-tight';
+      else if (loadScore >= 9) densityClass = 'density-compact';
+
+      let html = buildPrintHeader('Show Timings', dateVal) + `<div class="cust-a4-wrap ${densityClass}">`;
+
+      movieList.forEach(m => {
+        const screenList = [...m.screens].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        const cardTheme = screenList.length === 1 ? getScreenThemeClass(screenList[0]) : '';
+
+        const sortedSlots = m.slots
+          .sort((a, b) => a.startMins - b.startMins || a.screen.localeCompare(b.screen, undefined, { numeric: true }))
+          .filter((slot, idx, arr) =>
+            arr.findIndex(x => x.startMins === slot.startMins && x.screen === slot.screen) === idx
+          );
+
+        const screenBadgesHtml = screenList
+          .map(sc => `<span class="cust-a4-screen-pill ${getScreenThemeClass(sc)}">${sc}</span>`)
+          .join('');
+
+        const slotsHtml = sortedSlots
+          .map(slot => `
+            <span class="cust-slot-chip ${slot.themeClass}">
+              <span class="cust-slot-sc">${slot.screen}</span>
+              <span>${slot.timeText}</span>
+            </span>
+          `)
+          .join('');
+
         html += `
-          <div class="cust-card">
-            <div class="cust-movie">${m.label} (${formatDuration(m.runtime)}) — ${m.format} • Dolby Atmos</div>
-            <div class="cust-times">${uniqueSortedTimes.join(' &nbsp;|&nbsp; ')}</div>
+          <div class="cust-a4-card ${cardTheme}">
+            <div class="cust-a4-top">
+              <div class="cust-a4-movie">${m.label}</div>
+              ${screenBadgesHtml}
+              <span class="cust-a4-screen-pill" style="background:#0f766e !important;">${m.format}</span>
+            </div>
+            <div class="cust-slots-wrap">${slotsHtml}</div>
           </div>
         `;
       });
