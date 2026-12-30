@@ -188,7 +188,7 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 8mm;
+        margin: 7mm;
       }
 
       html, body {
@@ -206,15 +206,13 @@
         flex-direction: column;
         justify-content: space-between;
         width: 100% !important;
-        height: 281mm !important;
-        max-height: 281mm !important;
-        overflow: hidden;
+        min-height: 283mm;
       }
 
       .print-header {
-        border: 2.5px solid #0f294a;
-        border-radius: 10px;
-        padding: 10px 16px;
+        border: 3px solid #0f294a;
+        border-radius: 12px;
+        padding: 12px 18px;
         margin-bottom: 10px;
         display: flex;
         justify-content: space-between;
@@ -224,27 +222,27 @@
       }
       .print-header h1 {
         margin: 0;
-        font-size: 16.5pt;
+        font-size: 20pt;
         font-weight: 900;
         color: #0f294a;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.5px;
       }
       .print-header .meta {
         text-align: right;
-        font-size: 10.5pt;
+        font-size: 12pt;
         line-height: 1.35;
       }
       .atmos-tag {
         display: inline-block;
         background: #fef3c7 !important;
         color: #92400e;
-        border: 1px solid #f59e0b;
-        padding: 2px 9px;
+        border: 1.5px solid #f59e0b;
+        padding: 2px 11px;
         border-radius: 99px;
-        font-size: 8.8pt;
-        font-weight: 800;
-        margin-top: 4px;
+        font-size: 10pt;
+        font-weight: 900;
+        margin-top: 5px;
       }
 
       .poster-body {
@@ -253,7 +251,6 @@
         flex-direction: column;
         justify-content: stretch;
         gap: 10px;
-        min-height: 0;
       }
 
       /* Full-page A4 Schedule Poster Layout */
@@ -263,19 +260,19 @@
         flex-direction: column;
         justify-content: stretch;
         gap: 10px;
-        min-height: 0;
       }
       .sched-screen-box {
         --sc-color: #0f294a;
         --sc-soft: #f1f5f9;
         flex: 1 1 0;
-        border: 3px solid var(--sc-color);
-        border-radius: 12px;
+        border: 3.5px solid var(--sc-color);
+        border-radius: 14px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         background: var(--sc-soft) !important;
-        min-height: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .sched-screen-box.screen-1 { --sc-color: #1d4ed8; --sc-soft: #eff6ff; }
       .sched-screen-box.screen-2 { --sc-color: #b91c1c; --sc-soft: #fef2f2; }
@@ -284,8 +281,8 @@
       .sched-screen-title {
         background: var(--sc-color) !important;
         color: #fff !important;
-        padding: 7px 14px;
-        font-size: 13pt;
+        padding: 8px 16px;
+        font-size: 15pt;
         font-weight: 900;
         display: flex;
         justify-content: space-between;
@@ -297,55 +294,55 @@
         display: flex;
         flex-direction: column;
         justify-content: stretch;
-        padding: 8px 12px;
-        gap: 8px;
-        min-height: 0;
+        padding: 9px 14px;
+        gap: 9px;
       }
       .sched-movie-item {
         flex: 1 1 0;
         background: #fff !important;
-        border: 2px solid var(--sc-color);
-        border-radius: 9px;
-        padding: 6px 12px;
+        border: 2.5px solid var(--sc-color);
+        border-radius: 10px;
+        padding: 8px 14px;
         text-align: center;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        min-height: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .sched-movie-name {
-        font-size: 18.5pt;
+        font-size: 22pt;
         font-weight: 900;
         color: var(--sc-color);
-        line-height: 1.2;
+        line-height: 1.18;
       }
       .sched-movie-times {
-        margin-top: 4px;
-        font-size: 16.5pt;
+        margin-top: 5px;
+        font-size: 19.5pt;
         font-weight: 800;
         color: #0f172a;
-        line-height: 1.2;
+        line-height: 1.18;
       }
 
       /* Auto-fit density modes for Schedule A4 Poster */
-      .sched-a4-wrap.density-compact { gap: 7px; }
-      .sched-a4-wrap.density-compact .sched-screen-title { padding: 5px 12px; font-size: 11.5pt; }
-      .sched-a4-wrap.density-compact .sched-movies-list { padding: 6px 10px; gap: 6px; }
-      .sched-a4-wrap.density-compact .sched-movie-name { font-size: 15.5pt; }
-      .sched-a4-wrap.density-compact .sched-movie-times { font-size: 14pt; margin-top: 2px; }
+      .sched-a4-wrap.density-compact { gap: 8px; }
+      .sched-a4-wrap.density-compact .sched-screen-title { padding: 6px 14px; font-size: 13.5pt; }
+      .sched-a4-wrap.density-compact .sched-movies-list { padding: 7px 12px; gap: 7px; }
+      .sched-a4-wrap.density-compact .sched-movie-name { font-size: 18pt; }
+      .sched-a4-wrap.density-compact .sched-movie-times { font-size: 16.5pt; margin-top: 3px; }
 
-      .sched-a4-wrap.density-tight { gap: 5px; }
-      .sched-a4-wrap.density-tight .sched-screen-title { padding: 4px 10px; font-size: 10.5pt; }
-      .sched-a4-wrap.density-tight .sched-movies-list { padding: 5px 8px; gap: 4px; }
-      .sched-a4-wrap.density-tight .sched-movie-name { font-size: 13pt; line-height: 1.15; }
-      .sched-a4-wrap.density-tight .sched-movie-times { font-size: 12pt; margin-top: 2px; line-height: 1.15; }
+      .sched-a4-wrap.density-tight { gap: 6px; }
+      .sched-a4-wrap.density-tight .sched-screen-title { padding: 5px 12px; font-size: 12pt; }
+      .sched-a4-wrap.density-tight .sched-movies-list { padding: 5px 10px; gap: 5px; }
+      .sched-a4-wrap.density-tight .sched-movie-name { font-size: 15pt; line-height: 1.15; }
+      .sched-a4-wrap.density-tight .sched-movie-times { font-size: 14pt; margin-top: 2px; line-height: 1.15; }
 
       .sched-a4-wrap.density-ultra { gap: 4px; }
-      .sched-a4-wrap.density-ultra .sched-screen-title { padding: 3px 8px; font-size: 10pt; }
-      .sched-a4-wrap.density-ultra .sched-movies-list { padding: 4px 6px; gap: 3px; }
-      .sched-a4-wrap.density-ultra .sched-movie-item { border-width: 1.5px; border-radius: 6px; }
-      .sched-a4-wrap.density-ultra .sched-movie-name { font-size: 11.5pt; line-height: 1.12; }
-      .sched-a4-wrap.density-ultra .sched-movie-times { font-size: 10.5pt; margin-top: 1px; line-height: 1.12; }
+      .sched-a4-wrap.density-ultra .sched-screen-title { padding: 4px 10px; font-size: 11pt; }
+      .sched-a4-wrap.density-ultra .sched-movies-list { padding: 4px 8px; gap: 4px; }
+      .sched-a4-wrap.density-ultra .sched-movie-item { border-width: 2px; border-radius: 7px; padding: 5px 10px; }
+      .sched-a4-wrap.density-ultra .sched-movie-name { font-size: 13pt; line-height: 1.12; }
+      .sched-a4-wrap.density-ultra .sched-movie-times { font-size: 12pt; margin-top: 2px; line-height: 1.12; }
 
       /* Full-page A4 Customers & Staff Poster Layout */
       .cust-a4-wrap {
@@ -354,22 +351,22 @@
         flex-direction: column;
         justify-content: stretch;
         gap: 10px;
-        min-height: 0;
       }
       .cust-a4-card {
         --sc-color: #0f294a;
         --sc-soft: #f8fafc;
         flex: 1 1 0;
-        border: 2.5px solid var(--sc-color);
-        border-left: 9px solid var(--sc-color);
-        border-radius: 12px;
-        padding: 10px 16px;
+        border: 3px solid var(--sc-color);
+        border-left: 11px solid var(--sc-color);
+        border-radius: 14px;
+        padding: 12px 18px;
         background: var(--sc-soft) !important;
         text-align: center;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        min-height: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .cust-a4-card.screen-1 { --sc-color: #1d4ed8; --sc-soft: #eff6ff; }
       .cust-a4-card.screen-2 { --sc-color: #b91c1c; --sc-soft: #fef2f2; }
@@ -379,43 +376,43 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         flex-wrap: wrap;
       }
       .cust-a4-movie {
-        font-size: 19pt;
+        font-size: 22.5pt;
         font-weight: 900;
         color: var(--sc-color);
-        line-height: 1.2;
+        line-height: 1.18;
       }
       .cust-fmt-pill {
         background: #0f766e !important;
         color: #fff !important;
-        padding: 3px 11px;
+        padding: 3px 13px;
         border-radius: 99px;
-        font-size: 10.5pt;
-        font-weight: 800;
+        font-size: 12pt;
+        font-weight: 900;
       }
 
       .cust-slots-wrap {
-        margin-top: 8px;
+        margin-top: 9px;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 8px;
+        gap: 9px;
       }
       .cust-slot-chip {
         --chip-color: #0f294a;
         --chip-soft: #ffffff;
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        padding: 4px 12px;
+        gap: 8px;
+        padding: 5px 14px;
         border-radius: 99px;
-        border: 2px solid var(--chip-color);
+        border: 2.5px solid var(--chip-color);
         background: var(--chip-soft) !important;
         color: var(--chip-color);
-        font-size: 13pt;
+        font-size: 15.5pt;
         font-weight: 800;
       }
       .cust-slot-chip.screen-1 { --chip-color: #1d4ed8; --chip-soft: #eff6ff; }
@@ -425,28 +422,28 @@
       .cust-slot-sc {
         background: var(--chip-color) !important;
         color: #fff !important;
-        padding: 2px 8px;
+        padding: 2px 10px;
         border-radius: 99px;
-        font-size: 9.8pt;
+        font-size: 11pt;
         font-weight: 800;
       }
 
       /* Auto-fit density modes for Customers & Staff A4 Poster */
-      .cust-a4-wrap.density-compact { gap: 7px; }
-      .cust-a4-wrap.density-compact .cust-a4-card { padding: 8px 14px; }
-      .cust-a4-wrap.density-compact .cust-a4-movie { font-size: 16pt; }
-      .cust-a4-wrap.density-compact .cust-slot-chip { font-size: 11.5pt; padding: 3px 10px; }
+      .cust-a4-wrap.density-compact { gap: 8px; }
+      .cust-a4-wrap.density-compact .cust-a4-card { padding: 9px 15px; }
+      .cust-a4-wrap.density-compact .cust-a4-movie { font-size: 18.5pt; }
+      .cust-a4-wrap.density-compact .cust-slot-chip { font-size: 13.5pt; padding: 4px 12px; }
 
-      .cust-a4-wrap.density-tight { gap: 5px; }
-      .cust-a4-wrap.density-tight .cust-a4-card { padding: 6px 12px; border-left-width: 7px; }
-      .cust-a4-wrap.density-tight .cust-a4-movie { font-size: 13.5pt; line-height: 1.15; }
-      .cust-a4-wrap.density-tight .cust-slot-chip { font-size: 10.5pt; padding: 2px 8px; gap: 5px; }
+      .cust-a4-wrap.density-tight { gap: 6px; }
+      .cust-a4-wrap.density-tight .cust-a4-card { padding: 7px 13px; border-left-width: 8px; }
+      .cust-a4-wrap.density-tight .cust-a4-movie { font-size: 15.5pt; line-height: 1.15; }
+      .cust-a4-wrap.density-tight .cust-slot-chip { font-size: 12pt; padding: 3px 10px; gap: 6px; }
 
       .cust-a4-wrap.density-ultra { gap: 4px; }
-      .cust-a4-wrap.density-ultra .cust-a4-card { padding: 5px 10px; border-width: 1.5px; border-left-width: 6px; border-radius: 8px; }
-      .cust-a4-wrap.density-ultra .cust-a4-movie { font-size: 11.5pt; line-height: 1.12; }
-      .cust-a4-wrap.density-ultra .cust-fmt-pill { font-size: 9pt; padding: 2px 8px; }
-      .cust-a4-wrap.density-ultra .cust-slot-chip { font-size: 9.5pt; padding: 2px 7px; gap: 4px; }
+      .cust-a4-wrap.density-ultra .cust-a4-card { padding: 6px 11px; border-width: 2px; border-left-width: 7px; border-radius: 9px; }
+      .cust-a4-wrap.density-ultra .cust-a4-movie { font-size: 13.5pt; line-height: 1.12; }
+      .cust-a4-wrap.density-ultra .cust-fmt-pill { font-size: 10pt; padding: 2px 9px; }
+      .cust-a4-wrap.density-ultra .cust-slot-chip { font-size: 10.8pt; padding: 2px 8px; gap: 5px; }
 
       /* Full-page Timeline & Operators Poster Tables */
       .full-table-wrap {
@@ -454,7 +451,6 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
-        min-height: 0;
       }
       .screen-block {
         --sc-color: #0f294a;
@@ -463,19 +459,20 @@
         flex: 1 1 0;
         display: flex;
         flex-direction: column;
-        min-height: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .screen-block.screen-1 { --sc-color: #1d4ed8; --sc-soft: #eff6ff; --sc-alt: #f8faff; }
       .screen-block.screen-2 { --sc-color: #b91c1c; --sc-soft: #fef2f2; --sc-alt: #fff8f8; }
       .screen-block.screen-3 { --sc-color: #0f172a; --sc-soft: #f1f5f9; --sc-alt: #f8fafc; }
 
       .screen-block h2 {
-        font-size: 11.5pt;
+        font-size: 13.5pt;
         margin: 0;
-        padding: 6px 12px;
+        padding: 8px 14px;
         background: var(--sc-color) !important;
         color: #fff !important;
-        border-radius: 8px 8px 0 0;
+        border-radius: 9px 9px 0 0;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -487,29 +484,29 @@
         height: 100%;
         border-collapse: collapse;
         table-layout: fixed;
-        font-size: 11pt;
+        font-size: 13pt;
       }
       .print-table th, .print-table td {
-        border: 1.5px solid #334155;
-        padding: 7px 10px;
+        border: 2px solid #334155;
+        padding: 9px 12px;
         text-align: left;
         vertical-align: middle;
         word-wrap: break-word;
       }
       .screen-block .print-table th,
       .screen-block .print-table td { border-color: var(--sc-color); }
-      .screen-block .print-table th { background: var(--sc-soft) !important; color: var(--sc-color); font-weight: 800; }
-      .screen-block .print-table td { color: var(--sc-color); font-weight: 600; }
+      .screen-block .print-table th { background: var(--sc-soft) !important; color: var(--sc-color); font-weight: 900; }
+      .screen-block .print-table td { color: var(--sc-color); font-weight: 700; }
       .screen-block .print-table tr:nth-child(even) td { background: var(--sc-alt) !important; }
 
       .timeline-table { height: 100%; }
-      .timeline-table th { background: #0f294a !important; color: #fff !important; font-size: 12pt; }
-      .timeline-table td { font-size: 12.5pt; }
-      .timeline-table tr.row-screen-1 td { background: #eff6ff !important; color: #1d4ed8; border-left: 6px solid #1d4ed8; }
-      .timeline-table tr.row-screen-2 td { background: #fef2f2 !important; color: #b91c1c; border-left: 6px solid #b91c1c; }
-      .timeline-table tr.row-screen-3 td { background: #f1f5f9 !important; color: #0f172a; border-left: 6px solid #0f172a; }
-      .timeline-table tr.row-default td { background: #ffffff !important; color: #0f294a; border-left: 6px solid #0f294a; }
-      .sc-pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 9.8pt; font-weight: 800; color: #fff !important; }
+      .timeline-table th { background: #0f294a !important; color: #fff !important; font-size: 14pt; }
+      .timeline-table td { font-size: 15.5pt; }
+      .timeline-table tr.row-screen-1 td { background: #eff6ff !important; color: #1d4ed8; border-left: 8px solid #1d4ed8; }
+      .timeline-table tr.row-screen-2 td { background: #fef2f2 !important; color: #b91c1c; border-left: 8px solid #b91c1c; }
+      .timeline-table tr.row-screen-3 td { background: #f1f5f9 !important; color: #0f172a; border-left: 8px solid #0f172a; }
+      .timeline-table tr.row-default td { background: #ffffff !important; color: #0f294a; border-left: 8px solid #0f294a; }
+      .sc-pill { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 11.5pt; font-weight: 900; color: #fff !important; }
       .pill-screen-1 { background: #1d4ed8 !important; }
       .pill-screen-2 { background: #b91c1c !important; }
       .pill-screen-3 { background: #0f172a !important; }
@@ -517,10 +514,10 @@
 
       .print-footer {
         margin-top: 10px;
-        padding-top: 6px;
-        border-top: 2px solid #0f294a;
-        font-size: 9.5pt;
-        font-weight: 700;
+        padding-top: 7px;
+        border-top: 2.5px solid #0f294a;
+        font-size: 10.5pt;
+        font-weight: 800;
         color: #334155;
         display: flex;
         justify-content: space-between;
@@ -1138,6 +1135,23 @@
       return grouped;
     }
 
+    // Smart auto-scale so large poster fonts still fit 1 A4 page without clipping
+    function triggerPosterPrint() {
+      const area = document.getElementById('printArea');
+      area.style.zoom = '1';
+      requestAnimationFrame(() => {
+        const pxPerMm = 96 / 25.4;
+        const targetHeightPx = 282 * pxPerMm;
+        const actualHeight = area.scrollHeight;
+        if (actualHeight > targetHeightPx) {
+          const ratio = Math.max(0.68, Math.min(1, targetHeightPx / actualHeight));
+          area.style.zoom = ratio.toFixed(3);
+        }
+        window.print();
+        setTimeout(() => { area.style.zoom = '1'; }, 500);
+      });
+    }
+
     function printTimelineColor() {
       const dateVal = document.getElementById('filterDate').value;
       const list = getFilteredShows(dateVal, true).sort((a, b) => {
@@ -1187,7 +1201,7 @@
 
       html += `</tbody></table></div></div>` + buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
-      window.print();
+      triggerPosterPrint();
     }
 
     function printSchedule() {
@@ -1245,7 +1259,7 @@
 
       html += '</div></div>' + buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
-      window.print();
+      triggerPosterPrint();
     }
 
     function printOperators() {
@@ -1301,7 +1315,7 @@
 
       html += '</div></div>' + buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
-      window.print();
+      triggerPosterPrint();
     }
 
     function printCustomers() {
@@ -1381,7 +1395,7 @@
 
       html += '</div></div>' + buildPrintFooter();
       document.getElementById('printArea').innerHTML = html;
-      window.print();
+      triggerPosterPrint();
     }
 
     function exportJSON() {
